@@ -24,15 +24,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
 
+      - name: Install build tools (Tailwind CSS v4 CLI)
+        run: npm install --no-save --no-package-lock tailwindcss@4 @tailwindcss/cli@4
+
       - name: Build Tailwind CSS (production, minified)
-        run: npx --yes @tailwindcss/cli@4 -i ./src/tailwind.css -o ./assets/css/tailwind.css --minify
+        run: ./node_modules/.bin/tailwindcss -i ./src/tailwind.css -o ./assets/css/tailwind.css --minify
 
       - name: Lint HTML (HTMLHint)
         run: npx --yes htmlhint@1 index.html
@@ -61,7 +64,7 @@ jobs:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Check Vercel token
         if: env.VERCEL_TOKEN == ''
@@ -69,13 +72,16 @@ jobs:
 
       - name: Setup Node.js
         if: env.VERCEL_TOKEN != ''
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
 
       - name: Build Tailwind CSS
         if: env.VERCEL_TOKEN != ''
-        run: npx --yes @tailwindcss/cli@4 -i ./src/tailwind.css -o ./assets/css/tailwind.css --minify
+        run: |
+          npm install --no-save --no-package-lock tailwindcss@4 @tailwindcss/cli@4
+          ./node_modules/.bin/tailwindcss -i ./src/tailwind.css -o ./assets/css/tailwind.css --minify
+          rm -rf node_modules
 
       - name: Install Vercel CLI
         if: env.VERCEL_TOKEN != ''

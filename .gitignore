@@ -16,3 +16,6 @@ dist/
 
 # Локальні налаштування Netlify CLI
 .netlify/
+
+node_modules/
+.lighthouseci/
