@@ -6,7 +6,7 @@
 ## Живе демо
 
 - GitHub Pages: https://olenaserednytskapp2025-wq.github.io/zoovet-landing/
-- Netlify: https://НАЗВА-САЙТУ.netlify.app/
+- Netlify: https://zoovet-landing.netlify.app/
 
 ## Технології
 
