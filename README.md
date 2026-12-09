@@ -5,7 +5,7 @@
 
 ## Живе демо
 
-- GitHub Pages: https://ЛОГІН.github.io/zoovet-landing/
+- GitHub Pages: https://olenaserednytskapp2025-wq.github.io/zoovet-landing/
 - Netlify: https://НАЗВА-САЙТУ.netlify.app/
 
 ## Технології
@@ -31,7 +31,7 @@ assets/video/       — відео-талісман
 
 1. Клонувати репозиторій:
    ```bash
-   git clone https://github.com/ЛОГІН/zoovet-landing.git
+   git clone https://github.com/olenaserednytskapp2025-wq/zoovet-landing.git
    ```
 2. Відкрити папку у VS Code і запустити `index.html` через розширення Live Server
    (або просто відкрити файл у браузері).
