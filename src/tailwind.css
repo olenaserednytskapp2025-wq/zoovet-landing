@@ -1,0 +1,25 @@
+/* ZooVet — вхідний файл Tailwind CSS v4 (ЛР №12).
+ * Раніше тема жила в <style type="text/tailwindcss"> і компілювалася в браузері CDN-скриптом @tailwindcss/browser.
+ * Тепер CSS збирається заздалегідь у статичний файл assets/css/tailwind.css:
+ *   npx @tailwindcss/cli@4 -i ./src/tailwind.css -o ./assets/css/tailwind.css --minify
+ * Ту саму команду виконує CI/CD-конвеєр GitHub Actions (.github/workflows/deploy.yml) перед деплоєм.
+ */
+@import "tailwindcss";
+
+/* Звідки Tailwind бере назви класів (у т. ч. класи, які перемикає JavaScript) */
+@source "../index.html";
+@source "../assets/js";
+
+@theme {
+  --color-primary: #800020;
+  --color-secondary: #e8b8a0;
+  --color-accent: #b5d8cc;
+  --color-background: #fff8f4;
+  --color-ink: #292024;
+  --color-muted: #6b6266;
+  --color-border: #88777d;
+  --color-success: #287d4f;
+  --color-hover: #660019;
+  --font-sans: Inter, Arial, sans-serif;
+  --shadow-card: 0 8px 24px rgb(41 32 36 / 8%);
+}

@@ -1,0 +1,90 @@
+# ZooVet — ЛР №12. CI/CD-конвеєр GitHub Actions.
+# Кожен push у main (і кожен pull request) проходить етапи:
+#   1) build-and-test: збірка Tailwind CSS → перевірка HTML → Lighthouse CI (4 категорії, поріг 90);
+#   2) deploy: продакшн-деплой на Vercel через офіційний Vercel CLI (лише для push у main і лише після успішних перевірок).
+name: CI/CD Production Deploy
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:        # ручний запуск з вкладки Actions
+
+permissions:
+  contents: read
+
+concurrency:                # новий push скасовує застарілий запуск для тієї ж гілки
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build & quality checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build Tailwind CSS (production, minified)
+        run: npx --yes @tailwindcss/cli@4 -i ./src/tailwind.css -o ./assets/css/tailwind.css --minify
+
+      - name: Lint HTML (HTMLHint)
+        run: npx --yes htmlhint@1 index.html
+
+      - name: Lighthouse CI (Performance, Accessibility, Best Practices, SEO)
+        run: npx --yes @lhci/cli@0.15.x autorun
+
+      - name: Upload site artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zoovet-site
+          path: |
+            index.html
+            assets/
+            robots.txt
+            sitemap.xml
+            vercel.json
+          retention-days: 7
+
+  deploy:
+    name: Deploy to Vercel (production)
+    needs: build-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Check Vercel token
+        if: env.VERCEL_TOKEN == ''
+        run: echo "::warning title=VERCEL_TOKEN::Секрет VERCEL_TOKEN не задано (Settings → Secrets and variables → Actions). Деплой через CLI пропущено; продакшн оновлює Git-інтеграція Vercel."
+
+      - name: Setup Node.js
+        if: env.VERCEL_TOKEN != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build Tailwind CSS
+        if: env.VERCEL_TOKEN != ''
+        run: npx --yes @tailwindcss/cli@4 -i ./src/tailwind.css -o ./assets/css/tailwind.css --minify
+
+      - name: Install Vercel CLI
+        if: env.VERCEL_TOKEN != ''
+        run: npm install --global vercel@latest
+
+      - name: Pull Vercel Environment Information
+        if: env.VERCEL_TOKEN != ''
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy Project Artifacts to Vercel
+        if: env.VERCEL_TOKEN != ''
+        run: vercel deploy --prod --yes --token=${{ secrets.VERCEL_TOKEN }}

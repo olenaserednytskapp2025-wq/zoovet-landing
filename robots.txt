@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zoovet-landing.vercel.app/sitemap.xml

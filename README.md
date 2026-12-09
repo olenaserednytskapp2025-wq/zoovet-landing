@@ -1,7 +1,7 @@
 # ZooVet — лендинг ветеринарної клініки
 
 Адаптивний односторінковий сайт-візитка ветеринарної клініки «ZooVet» (м. Львів): калькулятор вартості операцій і вакцинації та форма зворотного зв’язку з клієнтською валідацією.
-Проєкт створено в межах курсу «Технології веб-розробки та дизайну» (НУ «Львівська політехніка», кафедра САП), ЛР №4–11.
+Проєкт створено в межах курсу «Технології веб-розробки та дизайну» (НУ «Львівська політехніка», кафедра САП), ЛР №4–12.
 
 ## Живе демо
 
@@ -12,18 +12,21 @@
 ## Технології
 
 - HTML5 (семантичні теги `header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, `form`, `label`)
-- Tailwind CSS v4 (браузерний CDN `@tailwindcss/browser@4`, тема через `@theme`)
+- Tailwind CSS v4: тема в `src/tailwind.css` (`@theme`), зібраний статичний файл `assets/css/tailwind.css` (ЛР №12; до ЛР №11 — браузерний CDN `@tailwindcss/browser@4`)
 - Власний CSS (`assets/css/styles.css`): змінні `:root`, медіа, іконки станів полів форми
 - JavaScript без бібліотек:
   - `assets/js/menu.js` — мобільне меню та dropdown «Послуги»;
   - `assets/js/validation.js` — валідація форми (RegEx), стани полів, модальне вікно успіху (ЛР №9);
   - `assets/js/plugins.js` — ініціалізація JS-плагінів (ЛР №10);
-  - `assets/js/widget.js` — інтерактивний калькулятор вартості з обробкою edge cases (ЛР №11)
+  - `assets/js/widget.js` — інтерактивний калькулятор вартості з обробкою edge cases (ЛР №11);
+  - `assets/js/lazy-media.js` — ліниве завантаження відео (ЛР №12);
+  - `assets/js/weather.js` — інформер погоди на Open-Meteo API (ЛР №12)
 - JS-плагіни на чистому JS (без jQuery) через CDN jsDelivr (ЛР №10):
   - [Swiper.js v11](https://swiperjs.com/) — слайдер «Відгуки клієнтів»;
   - [Fancybox v5](https://fancyapps.com/fancybox/) — галерея клініки з переглядом на весь екран;
   - [Typed.js 2.0](https://mattboldt.com/demos/typed-js/) — ефект друку в заголовку Hero
-- Інтеграції: YouTube-відео, Google Maps, інформер погоди weatherwidget.io
+- Інтеграції: YouTube-відео, Google Maps, погода Open-Meteo (до ЛР №12 — weatherwidget.io)
+- CI/CD: GitHub Actions (`.github/workflows/deploy.yml`) + Vercel
 
 ## Форма зворотного зв’язку (ЛР №9)
 
@@ -74,15 +77,50 @@
 - Якщо розмітки віджета немає, скрипт пише попередження в консоль і не ламає решту сторінки.
 - Кнопка «Записатися з цим розрахунком» заповнює тему та повідомлення форми ЛР №9 (захист від подвійного кліку).
 
+## Аудит, оптимізація та CI/CD (ЛР №12)
+
+[![CI/CD Production Deploy](https://github.com/olenaserednytskapp2025-wq/zoovet-landing/actions/workflows/deploy.yml/badge.svg)](https://github.com/olenaserednytskapp2025-wq/zoovet-landing/actions/workflows/deploy.yml)
+
+Аудит: Google Lighthouse (PageSpeed Insights, Mobile, Navigation). Що змінено:
+
+| Напрям | Зміна |
+|---|---|
+| Performance | Tailwind CDN-компілятор (59 КіБ JS, блокував рендеринг) → статичний ``assets/css/tailwind.css``; шрифт Inter і CSS плагінів — без блокування (``media="print" onload``); усі скрипти з ``defer`` |
+| Performance | відео 5 МБ — ліниве (``preload="none"``, постер WebP, IntersectionObserver); логотип 51 КіБ PNG → 9,5 КіБ WebP (``<picture>``); значок галереї 21 КіБ → 1,4 КіБ; ``srcset``/``sizes`` для фото Unsplash |
+| Accessibility | зони дотику крапок слайдера 10 px → 44×44 px; ``role="group"`` Swiper перенесено з ``<article>`` на обгортку; субтитри ``<track kind="captions">`` для відео |
+| Best Practices | weatherwidget.io (помилки CORS у консолі, Angular 1.5.8) → власний віджет на Open-Meteo API; заголовки безпеки й кешування у ``vercel.json`` |
+| SEO | ``canonical``, Open Graph, Twitter Card, ``theme-color``, ``robots.txt``, ``sitemap.xml`` |
+
+### CI/CD
+
+Кожен ``git push`` у ``main`` запускає GitHub Actions:
+
+1. **Build & quality checks** — збірка Tailwind CSS (``@tailwindcss/cli``), HTMLHint, Lighthouse CI (``lighthouserc.json``, поріг 90).
+2. **Deploy to Vercel** — ``vercel pull`` + ``vercel deploy --prod`` (потрібен секрет ``VERCEL_TOKEN``: Vercel → Account Settings → Tokens; GitHub → Settings → Secrets and variables → Actions). Без секрету продакшн оновлює Git-інтеграція Vercel.
+
+Перезібрати CSS локально (потрібен Node.js):
+
+```bash
+npx @tailwindcss/cli@4 -i ./src/tailwind.css -o ./assets/css/tailwind.css --minify
+```
+
 ## Структура
 
 ```
 index.html                 — сторінка лендингу
+assets/css/tailwind.css    — зібраний Tailwind CSS (ЛР №12)
 assets/css/styles.css      — змінні та допоміжні стилі
+src/tailwind.css           — вхідний файл Tailwind: тема @theme
 assets/js/menu.js          — меню та dropdown
 assets/js/validation.js    — валідація форми зворотного зв’язку
 assets/js/plugins.js       — Swiper, Fancybox, Typed.js (ЛР №10)
 assets/js/widget.js        — калькулятор вартості (ЛР №11)
+assets/js/lazy-media.js    — ліниве відео (ЛР №12)
+assets/js/weather.js       — погода Open-Meteo (ЛР №12)
+.github/workflows/deploy.yml — CI/CD-конвеєр (ЛР №12)
+lighthouserc.json          — пороги Lighthouse CI
+vercel.json                — кешування та заголовки безпеки
+robots.txt, sitemap.xml    — SEO
 assets/icons/              — іконки послуг і favicon
 assets/images/             — логотип і зображення Hero
 assets/video/              — відео-талісман
@@ -96,7 +134,7 @@ assets/video/              — відео-талісман
    ```
 2. Відкрити папку у VS Code і запустити `index.html` через розширення Live Server
    (або просто відкрити файл у браузері).
-3. Потрібен інтернет: Tailwind і JS-плагіни підключено через CDN.
+3. Потрібен інтернет: шрифт, JS-плагіни та фото підключено через CDN.
 
 ## Примітки
 

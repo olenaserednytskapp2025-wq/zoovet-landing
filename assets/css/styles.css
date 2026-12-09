@@ -185,8 +185,36 @@
 }
 .slider-btn:hover { background: #800020; color: #fff; }
 .slider-btn.swiper-button-disabled { opacity: .4; cursor: default; }
-.reviews-pagination { position: static; min-height: 20px; }
-.reviews-pagination .swiper-pagination-bullet { margin: 0 5px !important; }
+.reviews-pagination { position: static; min-height: 44px; }
+/* ЛР №12 · a11y (Lighthouse «target-size»): крапка лишається 12 px, але зона дотику — 44×44 px.
+   Прозорий padding + background-clip: content-box збільшують область кліку без зміни вигляду. */
+.reviews-pagination .swiper-pagination-bullet {
+  box-sizing: content-box;
+  width: 12px; height: 12px;
+  padding: 16px;
+  margin: 0 !important;
+  background-clip: content-box;
+  opacity: 1;
+  background-color: #88777d;
+}
+.reviews-pagination .swiper-pagination-bullet-active { background-color: #800020; }
+/* ЛР №12: role="group" від Swiper тепер на обгортці div.swiper-slide, картка-article — всередині */
+.reviews-swiper .swiper-slide > .review-card { height: 100%; }
+
+/* ===== ЛР №12: інформер погоди (Open-Meteo) ===== */
+.weather { display: grid; gap: 12px; min-height: 120px; }
+.weather-now { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: #292024; }
+.weather-icon { font-size: 24px; line-height: 1; }
+.weather-temp { font-size: 28px; font-weight: 700; color: #800020; }
+.weather-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.weather-day {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  background: #fff8f4;
+  font-size: 14px; text-align: center;
+}
+.weather-day-name { font-weight: 700; text-transform: capitalize; }
 
 @media (prefers-reduced-motion: reduce) {
   .gallery-link > img { transition: none; }
