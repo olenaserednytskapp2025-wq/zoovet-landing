@@ -111,32 +111,91 @@
       </ul>
     </section>
 
-    <!-- ================= КАЛЬКУЛЯТОР ================= -->
-    <section id="calculator" aria-labelledby="calc-title" class="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-6 px-4 py-10 sm:px-6 md:grid-cols-2 lg:gap-12 lg:py-16 xl:px-0">
-      <div>
+    <!-- ================= КАЛЬКУЛЯТОР (ЛР №11: інтерактивний віджет, логіка — assets/js/widget.js) ================= -->
+    <section id="calculator" aria-labelledby="calc-title" class="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-start gap-6 px-4 py-10 sm:px-6 md:grid-cols-2 lg:gap-12 lg:py-16 xl:px-0">
+      <div class="md:sticky md:top-28">
         <img src="assets/icons/calculator.svg" alt="" width="48" height="48" loading="lazy" class="h-12 w-12">
         <p class="text-xs font-bold uppercase tracking-widest text-primary">Прозорі ціни</p>
         <h2 id="calc-title" class="my-3 text-[30px] font-bold leading-tight md:text-[36px] lg:text-[42px]">Дізнайтеся вартість за 3 кроки</h2>
-        <p class="my-3 text-muted">Виберіть послугу, тварину та її вагу. Розрахунок допоможе підготуватися до візиту.</p>
-        <aside aria-label="Уточнення вартості" class="mt-4 border-l-3 border-primary pl-3 text-muted">Точну ціну визначає лікар після огляду.</aside>
+        <p class="my-3 text-muted">Виберіть послугу, тварину та її вагу, за потреби додайте аналізи чи виклик лікаря додому. Сума перераховується одразу, без кнопки «Розрахувати».</p>
+        <ul class="my-4 grid gap-2 text-sm text-muted">
+          <li class="flex gap-2"><span aria-hidden="true" class="text-primary">✓</span>Ціна залежить від послуги, виду тварини та ваги</li>
+          <li class="flex gap-2"><span aria-hidden="true" class="text-primary">✓</span>Додаткові послуги додаються до суми окремими рядками</li>
+          <li class="flex gap-2"><span aria-hidden="true" class="text-primary">✓</span>Розрахунок можна одразу передати у форму запису</li>
+        </ul>
+        <aside aria-label="Уточнення вартості" class="mt-4 border-l-3 border-primary pl-3 text-muted">Розрахунок орієнтовний. Точну ціну визначає лікар після огляду.</aside>
       </div>
-      <form aria-label="Калькулятор вартості" class="grid min-w-0 gap-3 rounded-2xl border border-accent bg-white p-4 shadow-card md:p-6">
-        <fieldset class="grid min-w-0 gap-3">
-          <legend class="mb-2 font-bold">Параметри розрахунку</legend>
-          <label for="service" class="font-bold">1. Вид послуги</label>
-          <select id="service" name="service" class="min-h-12 w-full min-w-0 rounded-lg border border-border bg-white p-3 text-ink focus-visible:outline-3 focus-visible:outline-primary">
-            <option>Вакцинація</option><option>Планова операція</option><option>Інша послуга</option>
+
+      <form id="zv-calc" aria-labelledby="calc-form-title" novalidate class="grid min-w-0 gap-5 rounded-2xl border border-accent bg-white p-4 shadow-card md:p-6">
+        <h3 id="calc-form-title" class="text-[22px] font-bold leading-tight">Калькулятор вартості</h3>
+
+        <!-- Крок 1. Послуга -->
+        <div class="grid min-w-0 gap-1.5">
+          <label for="service-type" class="font-bold">1. Вид послуги</label>
+          <select id="service-type" name="service" class="min-h-12 w-full min-w-0 rounded-lg border border-border bg-white p-3 text-ink transition-[border-color,box-shadow] duration-150 focus:border-primary focus:ring-4 focus:ring-primary/25 focus:outline-none">
+            <option value="vaccination" selected>Вакцинація — від 450 ₴</option>
+            <option value="surgery">Планова операція (стерилізація) — від 1 800 ₴</option>
+            <option value="dental">Ультразвукова чистка зубів — від 1 200 ₴</option>
+            <option value="diagnostics">Огляд і консультація — від 350 ₴</option>
           </select>
-          <label for="animal" class="font-bold">2. Вид тварини</label>
-          <select id="animal" name="animal" class="min-h-12 w-full min-w-0 rounded-lg border border-border bg-white p-3 text-ink focus-visible:outline-3 focus-visible:outline-primary">
-            <option>Кіт</option><option>Собака</option>
-          </select>
-          <label for="weight" class="font-bold">3. Вага тварини, кг</label>
-          <input id="weight" name="weight" type="number" min="0.5" max="80" step="0.5" value="5" aria-describedby="weight-help" class="min-h-12 w-full min-w-0 rounded-lg border border-border bg-white p-3 text-ink focus-visible:outline-3 focus-visible:outline-primary">
-          <small id="weight-help" class="text-xs text-muted">Від 0,5 до 80 кг.</small>
+        </div>
+
+        <!-- Крок 2. Тварина -->
+        <fieldset class="grid min-w-0 gap-1.5">
+          <legend class="mb-1.5 font-bold">2. Вид тварини</legend>
+          <div class="grid grid-cols-2 gap-3">
+            <label for="pet-cat" class="zv-calc-choice flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border border-border bg-white px-3 font-semibold transition-colors hover:bg-background has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-white has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-primary/30">
+              <input id="pet-cat" type="radio" name="pet" value="cat" checked class="sr-only">
+              <span aria-hidden="true">🐱</span>Кіт
+            </label>
+            <label for="pet-dog" class="zv-calc-choice flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border border-border bg-white px-3 font-semibold transition-colors hover:bg-background has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-white has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-primary/30">
+              <input id="pet-dog" type="radio" name="pet" value="dog" class="sr-only">
+              <span aria-hidden="true">🐶</span>Собака
+            </label>
+          </div>
         </fieldset>
-        <p class="flex flex-col rounded-xl bg-accent p-4"><span>Орієнтовна вартість · приклад</span><strong class="text-[32px] font-bold text-primary lg:text-[36px]">650–950 ₴</strong></p>
-        <a href="#booking" class="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border-2 border-primary bg-primary px-6 py-3 text-sm font-bold text-white transition-[background-color,box-shadow] duration-200 hover:bg-hover hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary sm:w-auto">Записатися на прийом</a>
+
+        <!-- Крок 3. Вага -->
+        <div class="grid min-w-0 gap-1.5">
+          <label for="pet-weight" class="font-bold">3. Вага тварини, кг</label>
+          <div class="relative">
+            <input id="pet-weight" name="weight" type="number" inputmode="decimal" min="0.5" max="80" step="0.1" value="4" required
+                   aria-describedby="weight-help error-weight" aria-invalid="false"
+                   class="min-h-12 w-full min-w-0 rounded-lg border border-border bg-white p-3 pr-12 text-ink transition-[border-color,box-shadow] duration-150 focus:border-primary focus:ring-4 focus:ring-primary/25 focus:outline-none">
+            <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm font-semibold text-muted">кг</span>
+          </div>
+          <small id="weight-help" class="text-xs text-muted">Від 0,5 до 80 кг, крок 0,1 кг. До 5 кг — базова ціна, 5–15 кг — +15 %, 15–30 кг — +30 %, понад 30 кг — +50 %.</small>
+          <p id="error-weight" class="hidden items-start gap-1.5 text-sm font-medium text-red-700" aria-live="polite"></p>
+        </div>
+
+        <!-- Додаткові послуги -->
+        <fieldset class="grid min-w-0 gap-2">
+          <legend class="mb-1.5 font-bold">Додатково</legend>
+          <label for="opt-blood" class="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-1 hover:bg-background">
+            <input id="opt-blood" type="checkbox" name="extras" value="blood" class="size-5 shrink-0 accent-primary">
+            <span class="flex-1">Загальний аналіз крові</span><span class="whitespace-nowrap text-sm font-semibold text-muted">+450 ₴</span>
+          </label>
+          <label for="opt-chip" class="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-1 hover:bg-background">
+            <input id="opt-chip" type="checkbox" name="extras" value="chip" class="size-5 shrink-0 accent-primary">
+            <span class="flex-1">Чипування</span><span class="whitespace-nowrap text-sm font-semibold text-muted">+350 ₴</span>
+          </label>
+          <label for="opt-home" class="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-1 hover:bg-background">
+            <input id="opt-home" type="checkbox" name="extras" value="home" class="size-5 shrink-0 accent-primary">
+            <span class="flex-1">Виклик лікаря додому</span><span class="whitespace-nowrap text-sm font-semibold text-muted">+600 ₴</span>
+          </label>
+        </fieldset>
+
+        <!-- Результат -->
+        <div id="calc-result" class="rounded-xl bg-accent p-4" aria-live="polite" aria-atomic="true">
+          <p class="flex flex-wrap items-baseline justify-between gap-x-3">
+            <span>Орієнтовна вартість</span>
+            <output id="total-price" for="service-type pet-cat pet-dog pet-weight opt-blood opt-chip opt-home" class="text-[32px] font-bold tabular-nums text-primary lg:text-[36px]">450 ₴</output>
+          </p>
+          <ul id="price-breakdown" class="mt-2 grid gap-1 border-t border-primary/20 pt-2 text-sm"></ul>
+        </div>
+        <p id="calc-error" role="alert" class="hidden rounded-lg border border-red-300 bg-red-50 p-3 text-sm font-medium text-red-700"></p>
+
+        <button id="calc-book" type="button" class="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg border-2 border-primary bg-primary px-6 py-3 text-sm font-bold text-white transition-[background-color,box-shadow,opacity] duration-200 hover:bg-hover hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-primary disabled:hover:shadow-none">Записатися з цим розрахунком <span aria-hidden="true">→</span></button>
       </form>
     </section>
 
@@ -604,5 +663,7 @@
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
   <!-- Ініціалізація всіх трьох плагінів (обгорнуто в DOMContentLoaded) -->
   <script src="assets/js/plugins.js"></script>
+  <!-- ЛР №11: інтерактивний віджет «Калькулятор вартості» (Vanilla JS, ізольований у замиканні) -->
+  <script src="assets/js/widget.js"></script>
 </body>
 </html>
