@@ -18,8 +18,8 @@
   // ---------- Бізнес-правила ----------
   const SERVICES = Object.freeze({
     vaccination: { label: 'Вакцинація', price: 450, topic: 'Вакцинація' },
-    surgery:     { label: 'Планова операція (стерилізація)', price: 1800, topic: 'Планова операція' },
-    dental:      { label: 'Ультразвукова чистка зубів', price: 1200, topic: 'Запис на прийом' },
+    surgery:     { label: 'Стерилізація / кастрація', price: 1800, topic: 'Планова операція' },
+    dental:      { label: 'Чистка зубів (УЗ)', price: 1200, topic: 'Запис на прийом' },
     diagnostics: { label: 'Огляд і консультація', price: 350, topic: 'Запис на прийом' },
   });
   const PETS = Object.freeze({
@@ -70,7 +70,7 @@
     if (!p) return { ok: false, message: 'Оберіть вид тварини.' };
 
     const main = roundTo10(s.price * p.k * weightFactor(weight));
-    const lines = [{ label: `${s.label} (${p.label}, ${kgText(weight)})`, price: main }];
+    const lines = [{ label: `${s.label} — ${p.label}, ${kgText(weight)}`, price: main }];
     extras.forEach((key) => {
       if (EXTRAS[key]) lines.push({ label: EXTRAS[key].label, price: EXTRAS[key].price });
     });
