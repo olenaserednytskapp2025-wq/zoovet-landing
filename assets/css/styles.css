@@ -97,3 +97,98 @@
 #successModal.flex .modal-card { animation: modal-in .2s ease-out; }
 @keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { #successModal.flex .modal-card { animation: none; } }
+/* ===== ЛР №10: JS-плагіни (Swiper, Fancybox, Typed.js) ===== */
+:root {
+  --swiper-theme-color: #800020;           /* колір активної крапки пагінації */
+  --swiper-pagination-bullet-inactive-color: #88777d;
+  --swiper-pagination-bullet-size: 10px;
+  --fancybox-accent-color: #b5d8cc;
+}
+
+/* Typed.js: курсор у фірмовому кольорі; рядок має мінімальну висоту, щоб сторінка не «стрибала» під час стирання */
+.typed-line .typed-cursor { color: #800020; font-weight: 400; }
+
+/* Fancybox: мініатюри галереї */
+.gallery-grid > li { aspect-ratio: 1 / 1; min-width: 0; }
+.gallery-grid > li.gallery-main { aspect-ratio: 16 / 10; }
+@media (min-width: 768px) { .gallery-grid > li.gallery-main { aspect-ratio: auto; } }
+.gallery-link {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #e8b8a0;
+  box-shadow: 0 8px 24px rgb(41 32 36 / 8%);
+  cursor: zoom-in;
+}
+.gallery-link > img { transition: transform .4s ease; }
+.gallery-link:hover > img,
+.gallery-link:focus-visible > img { transform: scale(1.05); }
+.gallery-link::after {               /* значок «лупа» при наведенні */
+  content: "";
+  position: absolute;
+  inset: auto 12px 12px auto;
+  width: 40px; height: 40px;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 90%) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23800020' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3M11 8v6M8 11h6'/%3E%3C/svg%3E") center / 22px no-repeat;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.gallery-link:hover::after,
+.gallery-link:focus-visible::after { opacity: 1; }
+.gallery-badge {
+  position: absolute; left: 12px; bottom: 12px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: #fff;
+  color: #292024;
+  font-size: 12px; font-weight: 700;
+}
+@media (hover: none) { .gallery-link::after { opacity: 1; } } /* на сенсорних екранах лупа видна завжди */
+
+/* Swiper: картки відгуків однакової висоти */
+.reviews-swiper { padding: 4px 4px 12px; margin: -4px; }
+.reviews-swiper .swiper-slide { height: auto; }
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  border: 1px solid #b5d8cc;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(41 32 36 / 8%);
+}
+.review-stars { color: #f59e0b; letter-spacing: 2px; font-size: 18px; line-height: 1; }
+.review-tag {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: #b5d8cc;
+  font-size: 12px; font-weight: 600;
+}
+/* FOUC: до ініціалізації Swiper показуємо лише першу картку, а не стовпчик з шести */
+.reviews-swiper:not(.swiper-initialized) .swiper-slide:not(:first-child) { display: none; }
+
+/* Власні стрілки слайдера: зона натискання 48×48 px */
+.slider-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px;
+  border: 2px solid #800020;
+  border-radius: 9999px;
+  background: #fff;
+  color: #800020;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+.slider-btn:hover { background: #800020; color: #fff; }
+.slider-btn.swiper-button-disabled { opacity: .4; cursor: default; }
+.reviews-pagination { position: static; min-height: 20px; }
+.reviews-pagination .swiper-pagination-bullet { margin: 0 5px !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-link > img { transition: none; }
+  .gallery-link:hover > img { transform: none; }
+}

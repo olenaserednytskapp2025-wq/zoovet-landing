@@ -27,6 +27,9 @@
       --shadow-card: 0 8px 24px rgb(41 32 36 / 8%);
     }
   </style>
+  <!-- ЛР №10: стилі JS-плагінів через CDN — у <head>, щоб уникнути FOUC (миготіння нестилізованих слайдів) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/menu.js" defer></script>
   <script src="assets/js/validation.js" defer></script>
@@ -57,7 +60,8 @@
         </div>
         <a href="#calculator" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Калькулятор</a>
         <a href="#about" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Про нас</a>
-        <a href="#media" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Відео</a>
+        <a href="#gallery" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Галерея</a>
+        <a href="#reviews" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Відгуки</a>
         <a href="#contact" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Контакти</a>
         <a href="#booking" class="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border-2 border-primary bg-primary px-6 py-3 text-sm font-bold text-white transition-[background-color,box-shadow] duration-200 hover:bg-hover hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary md:hidden">Записатися</a>
       </nav>
@@ -70,7 +74,12 @@
     <section id="home" aria-labelledby="hero-title" class="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-6 px-4 py-8 sm:px-6 md:grid-cols-2 lg:gap-12 lg:pt-12 xl:px-0">
       <div class="min-w-0 space-y-4 md:order-2">
         <p class="text-xs font-bold uppercase tracking-widest text-primary">Ветеринарна клініка · Львів</p>
-        <h1 id="hero-title" class="text-[28px] font-bold leading-tight sm:text-[34px] lg:text-[44px]">Професійна ветеринарна допомога для вашого улюбленця</h1>
+        <!-- ЛР №10: Typed.js. Скрінрідер читає повний статичний заголовок (sr-only),
+             а анімований рядок прихований від нього (aria-hidden), щоб не зачитувався по літері. -->
+        <h1 id="hero-title" class="text-[28px] font-bold leading-tight sm:text-[34px] lg:text-[44px]">
+          <span class="sr-only">Професійна ветеринарна допомога для вашого улюбленця</span>
+          <span aria-hidden="true">Професійна ветеринарна допомога для <span class="typed-line block min-h-[1.25em] text-primary"><span id="typed-text">вашого улюбленця</span></span></span>
+        </h1>
         <p class="text-muted">Кваліфіковані лікарі, точна діагностика та цілодобова підтримка. Дізнайтеся орієнтовну вартість до візиту й запишіться онлайн.</p>
         <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a href="#calculator" class="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg border-2 border-primary bg-primary px-6 py-3 text-sm font-bold text-white transition-[background-color,box-shadow] duration-200 hover:bg-hover hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary sm:w-auto">Розрахувати вартість <span aria-hidden="true">→</span></a>
@@ -229,6 +238,150 @@
           </article>
         </li>
       </ul>
+    </section>
+
+    <!-- ================= ЛР №10: ГАЛЕРЕЯ КЛІНІКИ (Fancybox v5) ================= -->
+    <!-- Усі посилання мають однаковий data-fancybox="clinic-gallery" → Fancybox об'єднує їх в один альбом.
+         href — велике зображення для модального вікна, <img> — легка мініатюра. -->
+    <section id="gallery" aria-labelledby="gallery-title" class="bg-background">
+      <div class="mx-auto w-full max-w-[1200px] px-4 py-10 sm:px-6 lg:py-16 xl:px-0">
+        <p class="text-xs font-bold uppercase tracking-widest text-primary">Галерея клініки</p>
+        <h2 id="gallery-title" class="my-3 text-[30px] font-bold leading-tight md:text-[36px] lg:text-[42px]">Подивіться, як у нас затишно</h2>
+        <p class="max-w-2xl text-muted">Натисніть на фото, щоб відкрити його на весь екран: гортайте стрілками чи свайпом, збільшуйте коліщатком миші або жестом.</p>
+        <ul class="gallery-grid mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+          <li class="gallery-main col-span-2 md:row-span-2">
+            <a href="assets/images/hero.jpg" data-fancybox="clinic-gallery" data-caption="Талісман ZooVet — фірмовий 3D-персонаж клініки" class="gallery-link">
+              <img src="assets/images/hero.jpg" alt="3D-талісман ZooVet: білий песик у персиковому светрі" width="1024" height="1024" loading="lazy" class="h-full w-full object-cover">
+              <span class="gallery-badge"><img src="assets/icons/favicon.png" alt="" width="20" height="20" class="size-5 rounded">Талісман ZooVet</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://images.unsplash.com/photo-1654895716780-b4664497420d?auto=format&fit=crop&w=1600&q=80" data-fancybox="clinic-gallery" data-caption="Огляд без стресу: лікарка заспокоює чихуахуа перед процедурою" class="gallery-link">
+              <img src="https://images.unsplash.com/photo-1654895716780-b4664497420d?auto=format&fit=crop&w=500&h=500&q=70" alt="Лікарка тримає чихуахуа на оглядовому столі" width="500" height="500" loading="lazy" class="h-full w-full object-cover">
+            </a>
+          </li>
+          <li>
+            <a href="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=1600&q=80" data-fancybox="clinic-gallery" data-caption="Терапевтичний кабінет: первинний огляд кота" class="gallery-link">
+              <img src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=500&h=500&q=70" alt="Лікарка оглядає смугастого кота" width="500" height="500" loading="lazy" class="h-full w-full object-cover">
+            </a>
+          </li>
+          <li>
+            <a href="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1600&q=80" data-fancybox="clinic-gallery" data-caption="Процедурний кабінет із сучасним обладнанням" class="gallery-link">
+              <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=500&h=500&q=70" alt="Світлий процедурний кабінет клініки" width="500" height="500" loading="lazy" class="h-full w-full object-cover">
+            </a>
+          </li>
+          <li>
+            <a href="https://images.unsplash.com/photo-1581888227599-779811939961?auto=format&fit=crop&w=1600&q=80" data-fancybox="clinic-gallery" data-caption="Зона відпочинку: м'які лежанки для пацієнтів після процедур" class="gallery-link">
+              <img src="https://images.unsplash.com/photo-1581888227599-779811939961?auto=format&fit=crop&w=500&h=500&q=70" alt="Песик відпочиває на м'якій лежанці біля вікна" width="500" height="500" loading="lazy" class="h-full w-full object-cover">
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= ЛР №10: ВІДГУКИ КЛІЄНТІВ (Swiper.js v11) ================= -->
+    <!-- Обов'язкова структура Swiper: .swiper → .swiper-wrapper → .swiper-slide.
+         Стрілки й пагінація винесені за межі .swiper (через власні класи), щоб не перекривати картки. -->
+    <section id="reviews" aria-labelledby="reviews-title" class="mx-auto w-full max-w-[1200px] px-4 py-10 sm:px-6 lg:py-16 xl:px-0">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-primary">Відгуки клієнтів</p>
+          <h2 id="reviews-title" class="my-3 text-[30px] font-bold leading-tight md:text-[36px] lg:text-[42px]">Що кажуть власники наших пацієнтів</h2>
+          <p class="flex flex-wrap items-center gap-x-2 text-muted"><span class="text-xl text-amber-500" aria-hidden="true">★</span><strong class="whitespace-nowrap text-ink">4,9 з 5</strong><span>· середня оцінка власників за 2026 рік</span></p>
+        </div>
+        <div class="flex gap-3">
+          <button type="button" class="reviews-prev slider-btn" aria-label="Попередній відгук">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="reviews-next slider-btn" aria-label="Наступний відгук">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="swiper reviews-swiper mt-6">
+        <div class="swiper-wrapper">
+          <!-- Слайд 1 -->
+          <article class="swiper-slide review-card">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=160&h=160&q=70" alt="Кіт Мурчик" width="80" height="80" loading="lazy" class="size-16 rounded-full object-cover ring-4 ring-accent">
+              <div>
+                <h3 class="font-bold">Ірина Коваль</h3>
+                <p class="text-sm text-muted">власниця кота Мурчика</p>
+              </div>
+            </div>
+            <p class="review-stars" aria-label="Оцінка 5 з 5">★★★★★</p>
+            <blockquote class="flex-1 text-ink">«Мурчик боїться переноски, але в ZooVet його оглянули спокійно й без поспіху. Вакцинацію зробили за 10 хвилин, а календар щеплень надіслали на пошту.»</blockquote>
+            <p class="review-tag"><img src="assets/icons/vaccination.svg" alt="" width="20" height="20" class="size-5">Вакцинація</p>
+          </article>
+          <!-- Слайд 2 -->
+          <article class="swiper-slide review-card">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=160&h=160&q=70" alt="Бігль Рекс" width="80" height="80" loading="lazy" class="size-16 rounded-full object-cover ring-4 ring-accent">
+              <div>
+                <h3 class="font-bold">Олег Гнатюк</h3>
+                <p class="text-sm text-muted">власник бігля Рекса</p>
+              </div>
+            </div>
+            <p class="review-stars" aria-label="Оцінка 5 з 5">★★★★★</p>
+            <blockquote class="flex-1 text-ink">«Рекс перестав їсти, і ми приїхали без запису. УЗД та аналізи зробили одразу, лікар Тарас пояснив кожен показник. Через тиждень пес знову бігає.»</blockquote>
+            <p class="review-tag"><img src="assets/icons/diagnostics.svg" alt="" width="20" height="20" class="size-5">Діагностика</p>
+          </article>
+          <!-- Слайд 3 -->
+          <article class="swiper-slide review-card">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=160&h=160&q=70" alt="Рудий кіт Персик" width="80" height="80" loading="lazy" class="size-16 rounded-full object-cover ring-4 ring-accent">
+              <div>
+                <h3 class="font-bold">Наталія Бойко</h3>
+                <p class="text-sm text-muted">власниця кота Персика</p>
+              </div>
+            </div>
+            <p class="review-stars" aria-label="Оцінка 5 з 5">★★★★★</p>
+            <blockquote class="flex-1 text-ink">«Калькулятор на сайті показав вартість кастрації ще до візиту, і в клініці сума збіглася. Персика забрали того ж дня з детальною пам'яткою.»</blockquote>
+            <p class="review-tag"><img src="assets/icons/operation.svg" alt="" width="20" height="20" class="size-5">Хірургія</p>
+          </article>
+          <!-- Слайд 4 -->
+          <article class="swiper-slide review-card">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=160&h=160&q=70" alt="Коргі Бублик" width="80" height="80" loading="lazy" class="size-16 rounded-full object-cover ring-4 ring-accent">
+              <div>
+                <h3 class="font-bold">Андрій Шевчук</h3>
+                <p class="text-sm text-muted">власник коргі Бублика</p>
+              </div>
+            </div>
+            <p class="review-stars" aria-label="Оцінка 5 з 5">★★★★★</p>
+            <blockquote class="flex-1 text-ink">«Записалися онлайн на першу вакцинацію цуценяти. Лікарка Марта розповіла про харчування, чипування й прогулянки — дуже людяно й зрозуміло.»</blockquote>
+            <p class="review-tag"><img src="assets/icons/vaccination.svg" alt="" width="20" height="20" class="size-5">Вакцинація</p>
+          </article>
+          <!-- Слайд 5 -->
+          <article class="swiper-slide review-card">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=160&h=160&q=70" alt="Мопс Батон" width="80" height="80" loading="lazy" class="size-16 rounded-full object-cover ring-4 ring-accent">
+              <div>
+                <h3 class="font-bold">Софія Мельник</h3>
+                <p class="text-sm text-muted">власниця мопса Батона</p>
+              </div>
+            </div>
+            <p class="review-stars" aria-label="Оцінка 5 з 5">★★★★★</p>
+            <blockquote class="flex-1 text-ink">«Батону планово видалили зуби під наркозом. Перед операцією зробили кардіограму, а після — щогодини писали, як він прокидається.»</blockquote>
+            <p class="review-tag"><img src="assets/icons/operation.svg" alt="" width="20" height="20" class="size-5">Хірургія</p>
+          </article>
+          <!-- Слайд 6 -->
+          <article class="swiper-slide review-card">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=160&h=160&q=70" alt="Смугаста кішка Ліза" width="80" height="80" loading="lazy" class="size-16 rounded-full object-cover ring-4 ring-accent">
+              <div>
+                <h3 class="font-bold">Марія Кравець</h3>
+                <p class="text-sm text-muted">власниця кішки Лізи</p>
+              </div>
+            </div>
+            <p class="review-stars" aria-label="Оцінка 5 з 5">★★★★★</p>
+            <blockquote class="flex-1 text-ink">«Вночі в Лізи піднялася температура. Подзвонили на лінію 24/7 — нас прийняли за пів години. Дякую за турботу і за те, що не залякували цінами!»</blockquote>
+            <p class="review-tag"><img src="assets/icons/diagnostics.svg" alt="" width="20" height="20" class="size-5">Огляд і діагностика</p>
+          </article>
+        </div>
+      </div>
+      <div class="reviews-pagination mt-6 flex justify-center"></div>
     </section>
 
     <!-- ================= MEDIA: YouTube-відео + локальне відео ================= -->
@@ -398,6 +551,8 @@
         <h2 class="mb-2 font-bold">Клініка</h2>
         <ul>
           <li><a href="#about" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Про нас і лікарі</a></li>
+          <li><a href="#gallery" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Галерея</a></li>
+          <li><a href="#reviews" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Відгуки</a></li>
           <li><a href="#media" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Відео</a></li>
           <li><a href="#booking" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Запис на прийом</a></li>
         </ul>
@@ -441,5 +596,13 @@
 
   <!-- WIDGET: скрипт інформера погоди, завантажується асинхронно і не блокує сторінку -->
   <script src="https://weatherwidget.io/js/widget.min.js" async defer></script>
+
+  <!-- ================= ЛР №10: JS-плагіни (Vanilla JS, без jQuery) через CDN jsDelivr ================= -->
+  <!-- Скрипти — перед </body>: розмітка вже є в DOM, і завантаження бібліотек не блокує відмальовування сторінки. -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <!-- Ініціалізація всіх трьох плагінів (обгорнуто в DOMContentLoaded) -->
+  <script src="assets/js/plugins.js"></script>
 </body>
 </html>
