@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth scroll-pt-24">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ZooVet — ветеринарна клініка у Львові: вакцинація, хірургія, діагностика котів і собак, прозорий калькулятор вартості та онлайн-запис.">
+  <title>ZooVet — ветеринарна клініка у Львові</title>
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <!-- Tailwind CSS v4 (офіційний браузерний CDN) + фірмова тема ZooVet з ЛР №4–6 -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-primary: #800020;
+      --color-secondary: #e8b8a0;
+      --color-accent: #b5d8cc;
+      --color-background: #fff8f4;
+      --color-ink: #292024;
+      --color-muted: #6b6266;
+      --color-border: #88777d;
+      --color-success: #287d4f;
+      --color-hover: #660019;
+      --font-sans: Inter, Arial, sans-serif;
+      --shadow-card: 0 8px 24px rgb(41 32 36 / 8%);
+    }
+  </style>
+  <link rel="stylesheet" href="custom-styles.css">
+  <script src="js/menu.js" defer></script>
+</head>
+<body class="bg-white text-ink font-sans leading-relaxed">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-3">До основного вмісту</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="sticky top-0 z-30 bg-white/95 shadow-sm backdrop-blur">
+    <div class="mx-auto flex w-full max-w-[1200px] flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6 xl:px-0">
+      <a href="#home" class="shrink-0 rounded-lg" aria-label="ZooVet — на головну">
+        <img src="assets/images/logo.png" alt="ZooVet" width="78" height="60" class="h-[60px] w-[78px] object-contain">
+      </a>
+      <button id="menu-toggle" type="button" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-border text-primary transition-colors hover:bg-background md:hidden" aria-label="Відкрити меню" aria-controls="site-nav" aria-expanded="false">
+        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <nav id="site-nav" aria-label="Головна навігація" class="hidden w-full flex-col gap-2 md:flex md:w-auto md:flex-row md:items-center">
+        <div class="relative">
+          <button id="services-toggle" type="button" aria-controls="services-menu" aria-expanded="false" class="inline-flex min-h-11 w-full items-center justify-between gap-2 rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary md:w-auto">
+            Послуги <span aria-hidden="true">⌄</span>
+          </button>
+          <ul id="services-menu" class="hidden rounded-xl border border-border bg-white p-2 md:absolute md:top-full md:left-0 md:min-w-56 md:shadow-lg">
+            <li><a href="#vaccination" class="inline-flex min-h-11 w-full items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Вакцинація</a></li>
+            <li><a href="#surgery" class="inline-flex min-h-11 w-full items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Хірургія</a></li>
+            <li><a href="#diagnostics" class="inline-flex min-h-11 w-full items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Огляд і діагностика</a></li>
+            <li><a href="#services" class="inline-flex min-h-11 w-full items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Усі послуги</a></li>
+          </ul>
+        </div>
+        <a href="#calculator" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Калькулятор</a>
+        <a href="#about" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Про нас</a>
+        <a href="#media" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Відео</a>
+        <a href="#contact" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Контакти</a>
+        <a href="#booking" class="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border-2 border-primary bg-primary px-6 py-3 text-sm font-bold text-white transition-[background-color,box-shadow] duration-200 hover:bg-hover hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary md:hidden">Записатися</a>
+      </nav>
+      <a href="#booking" class="hidden min-h-[52px] items-center justify-center rounded-lg border-2 border-primary bg-primary px-6 py-3 text-sm font-bold text-white transition-[background-color,box-shadow] duration-200 hover:bg-hover hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary lg:inline-flex">Записатися</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section id="home" aria-labelledby="hero-title" class="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-6 px-4 py-8 sm:px-6 md:grid-cols-2 lg:gap-12 lg:pt-12 xl:px-0">
+      <div class="min-w-0 space-y-4 md:order-2">
+        <p class="text-xs font-bold uppercase tracking-widest text-primary">Ветеринарна клініка · Львів</p>
+        <h1 id="hero-title" class="text-[28px] font-bold leading-tight sm:text-[34px] lg:text-[44px]">Професійна ветеринарна допомога для вашого улюбленця</h1>
+        <p class="text-muted">Кваліфіковані лікарі, точна діагностика та цілодобова підтримка. Дізнайтеся орієнтовну вартість до візиту й запишіться онлайн.</p>
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href="#calculator" class="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg border-2 border-primary bg-primary px-6 py-3 text-sm font-bold text-white transition-[background-color,box-shadow] duration-200 hover:bg-hover hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary sm:w-auto">Розрахувати вартість <span aria-hidden="true">→</span></a>
+          <a href="#booking" class="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border-2 border-primary bg-white px-6 py-3 text-sm font-bold text-primary transition-[background-color,box-shadow] duration-200 hover:bg-accent hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary sm:w-auto">Записатися</a>
+        </div>
+      </div>
+      <figure class="relative overflow-hidden rounded-2xl bg-secondary md:order-1">
+        <img src="https://images.unsplash.com/photo-1654895716780-b4664497420d?auto=format&fit=crop&w=900&q=75" alt="Чихуахуа на огляді у ветеринарному кабінеті, лікарка тримає собаку" width="900" height="900" fetchpriority="high" class="hero-image w-full object-cover">
+        <figcaption class="absolute bottom-4 left-4 rounded-full bg-white px-3 py-2 text-xs font-bold text-success">● Турбота без стресу</figcaption>
+      </figure>
+    </section>
+
+    <!-- ================= ПЕРЕВАГИ (3 окремі картки) ================= -->
+    <section aria-labelledby="benefits-title" class="mx-auto w-full max-w-[1200px] px-4 py-4 sm:px-6 xl:px-0">
+      <h2 id="benefits-title" class="sr-only">Переваги ZooVet</h2>
+      <ul class="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
+        <li class="flex items-center gap-4 rounded-2xl bg-accent p-5 sm:flex-col sm:text-center">
+          <span aria-hidden="true" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-2xl">🕑</span>
+          <p class="flex flex-col"><strong class="text-[22px] font-bold text-primary">24/7</strong><span class="text-sm">Підтримка власників</span></p>
+        </li>
+        <li class="flex items-center gap-4 rounded-2xl bg-accent p-5 sm:flex-col sm:text-center">
+          <span aria-hidden="true" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-2xl">🧮</span>
+          <p class="flex flex-col"><strong class="text-[22px] font-bold text-primary">3 кроки</strong><span class="text-sm">До розрахунку вартості</span></p>
+        </li>
+        <li class="flex items-center gap-4 rounded-2xl bg-accent p-5 sm:flex-col sm:text-center">
+          <span aria-hidden="true" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-2xl">🐾</span>
+          <p class="flex flex-col"><strong class="text-[22px] font-bold text-primary">Fear Free</strong><span class="text-sm">Дбайливий підхід</span></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= КАЛЬКУЛЯТОР ================= -->
+    <section id="calculator" aria-labelledby="calc-title" class="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-6 px-4 py-10 sm:px-6 md:grid-cols-2 lg:gap-12 lg:py-16 xl:px-0">
+      <div>
+        <img src="assets/icons/calculator.svg" alt="" width="48" height="48" loading="lazy" class="h-12 w-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-primary">Прозорі ціни</p>
+        <h2 id="calc-title" class="my-3 text-[30px] font-bold leading-tight md:text-[36px] lg:text-[42px]">Дізнайтеся вартість за 3 кроки</h2>
+        <p class="my-3 text-muted">Виберіть послугу, тварину та її вагу. Розрахунок допоможе підготуватися до візиту.</p>
+        <aside aria-label="Уточнення вартості" class="mt-4 border-l-3 border-primary pl-3 text-muted">Точну ціну визначає лікар після огляду.</aside>
+      </div>
+      <form aria-label="Калькулятор вартості" class="grid min-w-0 gap-3 rounded-2xl border border-accent bg-white p-4 shadow-card md:p-6">
+        <fieldset class="grid min-w-0 gap-3">
+          <legend class="mb-2 font-bold">Параметри розрахунку</legend>
+          <label for="service" class="font-bold">1. Вид послуги</label>
+          <select id="service" name="service" class="min-h-12 w-full min-w-0 rounded-lg border border-border bg-white p-3 text-ink focus-visible:outline-3 focus-visible:outline-primary">
+            <option>Вакцинація</option><option>Планова операція</option><option>Інша послуга</option>
+          </select>
+          <label for="animal" class="font-bold">2. Вид тварини</label>
+          <select id="animal" name="animal" class="min-h-12 w-full min-w-0 rounded-lg border border-border bg-white p-3 text-ink focus-visible:outline-3 focus-visible:outline-primary">
+            <option>Кіт</option><option>Собака</option>
+          </select>
+          <label for="weight" class="font-bold">3. Вага тварини, кг</label>
+          <input id="weight" name="weight" type="number" min="0.5" max="80" step="0.5" value="5" aria-describedby="weight-help" class="min-h-12 w-full min-w-0 rounded-lg border border-border bg-white p-3 text-ink focus-visible:outline-3 focus-visible:outline-primary">
+          <small id="weight-help" class="text-xs text-muted">Від 0,5 до 80 кг.</small>
+        </fieldset>
+        <p class="flex flex-col rounded-xl bg-accent p-4"><span>Орієнтовна вартість · приклад</span><strong class="text-[32px] font-bold text-primary lg:text-[36px]">650–950 ₴</strong></p>
+        <a href="#booking" class="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border-2 border-primary bg-primary px-6 py-3 text-sm font-bold text-white transition-[background-color,box-shadow] duration-200 hover:bg-hover hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary sm:w-auto">Записатися на прийом</a>
+      </form>
+    </section>
+
+    <!-- ================= ПОСЛУГИ ================= -->
+    <section id="services" aria-labelledby="services-title" class="mx-auto w-full max-w-[1200px] px-4 py-10 sm:px-6 lg:py-16 xl:px-0">
+      <p class="text-xs font-bold uppercase tracking-widest text-primary">Наші послуги</p>
+      <h2 id="services-title" class="my-3 text-[30px] font-bold leading-tight md:text-[36px] lg:text-[42px]">Все необхідне для вашого улюбленця</h2>
+      <ul class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <li>
+          <article id="vaccination" class="flex h-full min-w-0 flex-col items-start gap-3 overflow-hidden rounded-2xl border border-accent bg-white shadow-card transition-shadow hover:shadow-lg focus-within:shadow-lg">
+            <img src="https://images.unsplash.com/photo-1770836037275-38b44e4b101f?auto=format&fit=crop&w=600&h=400&q=75" alt="Ветеринарка робить щеплення таксі" width="600" height="400" loading="lazy" class="aspect-[3/2] w-full object-cover">
+            <div class="flex w-full flex-1 flex-col items-start gap-3 p-6 pt-3">
+              <h3 class="flex items-center gap-2 text-[22px] font-bold leading-tight"><img src="assets/icons/vaccination.svg" alt="" width="32" height="32" class="h-8 w-8">Вакцинація</h3>
+              <p class="text-muted">Плановий захист і рекомендації з профілактики.</p>
+              <span class="rounded-full bg-accent px-3 py-1 text-xs font-semibold">Профілактика</span>
+              <a href="#calculator" class="mt-auto inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border-2 border-primary bg-white px-6 py-3 text-sm font-bold text-primary transition-[background-color,box-shadow] duration-200 hover:bg-accent hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary">Розрахувати →</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article id="surgery" class="flex h-full min-w-0 flex-col items-start gap-3 overflow-hidden rounded-2xl border border-accent bg-white shadow-card transition-shadow hover:shadow-lg focus-within:shadow-lg">
+            <img src="https://images.unsplash.com/photo-1700308436652-1e29bb59df79?auto=format&fit=crop&w=600&h=400&q=75" alt="Хірург у масці та шапочці під час операції" width="600" height="400" loading="lazy" class="aspect-[3/2] w-full object-cover">
+            <div class="flex w-full flex-1 flex-col items-start gap-3 p-6 pt-3">
+              <h3 class="flex items-center gap-2 text-[22px] font-bold leading-tight"><img src="assets/icons/operation.svg" alt="" width="32" height="32" class="h-8 w-8">Хірургія</h3>
+              <p class="text-muted">Попередня оцінка вартості планових операцій.</p>
+              <span class="rounded-full bg-accent px-3 py-1 text-xs font-semibold">Планові втручання</span>
+              <a href="#calculator" class="mt-auto inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border-2 border-primary bg-white px-6 py-3 text-sm font-bold text-primary transition-[background-color,box-shadow] duration-200 hover:bg-accent hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary">Розрахувати →</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article id="diagnostics" class="flex h-full min-w-0 flex-col items-start gap-3 overflow-hidden rounded-2xl border border-accent bg-white shadow-card transition-shadow hover:shadow-lg focus-within:shadow-lg">
+            <img src="https://images.unsplash.com/photo-1733783506192-653df6185a7d?auto=format&fit=crop&w=600&h=400&q=75" alt="Лікар оглядає білого пухнастого кота" width="600" height="400" loading="lazy" class="aspect-[3/2] w-full object-cover">
+            <div class="flex w-full flex-1 flex-col items-start gap-3 p-6 pt-3">
+              <h3 class="flex items-center gap-2 text-[22px] font-bold leading-tight"><img src="assets/icons/diagnostics.svg" alt="" width="32" height="32" class="h-8 w-8">Огляд і діагностика</h3>
+              <p class="text-muted">Консультації та планові огляди котів і собак.</p>
+              <span class="rounded-full bg-accent px-3 py-1 text-xs font-semibold">Первинна консультація</span>
+              <a href="#booking" class="mt-auto inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border-2 border-primary bg-white px-6 py-3 text-sm font-bold text-primary transition-[background-color,box-shadow] duration-200 hover:bg-accent hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary">Записатися →</a>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= ПРО НАС + ЛІКАРІ ================= -->
+    <section id="about" aria-labelledby="about-title" class="mx-auto w-full max-w-[1200px] px-4 py-10 sm:px-6 lg:py-16 xl:px-0">
+      <div class="grid grid-cols-1 items-center gap-6 md:grid-cols-2 lg:gap-12">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-primary">Про клініку</p>
+          <h2 id="about-title" class="my-3 text-[30px] font-bold leading-tight md:text-[36px] lg:text-[42px]">Турбота, якій можна довіряти</h2>
+          <p class="my-3 text-muted">ZooVet поєднує дбайливе ставлення до тварин, сучасну діагностику та зрозумілу комунікацію. Концепція Fear Free допомагає зменшувати стрес під час відвідування.</p>
+          <a href="#booking" class="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border-2 border-primary bg-white px-6 py-3 text-sm font-bold text-primary transition-[background-color,box-shadow] duration-200 hover:bg-accent hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary sm:w-auto">Зв’язатися з нами</a>
+        </div>
+        <figure class="overflow-hidden rounded-2xl bg-secondary">
+          <img src="https://images.unsplash.com/photo-1596272875729-ed2ff7d6d9c5?auto=format&fit=crop&w=800&h=600&q=75" alt="Власниця тримає на руках смугастого кота" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover">
+        </figure>
+      </div>
+
+      <h3 id="team-title" class="mt-12 text-[26px] font-bold leading-tight md:text-[30px]">Наші лікарі</h3>
+      <ul aria-labelledby="team-title" class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <li>
+          <article class="h-full overflow-hidden rounded-2xl border border-accent bg-white shadow-card transition-shadow hover:shadow-lg">
+            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&crop=faces&w=500&h=500&q=75" alt="Портрет лікарки Олени Коваль" width="500" height="500" loading="lazy" class="aspect-square w-full object-cover object-top">
+            <div class="space-y-1 p-5">
+              <h4 class="text-lg font-bold">Олена Коваль</h4>
+              <p class="text-sm font-semibold text-primary">Головна лікарка, терапевт</p>
+              <p class="text-sm text-muted">Стаж 12 років. Планові огляди, профілактика, Fear Free.</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="h-full overflow-hidden rounded-2xl border border-accent bg-white shadow-card transition-shadow hover:shadow-lg">
+            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&crop=faces&w=500&h=500&q=75" alt="Портрет лікаря Андрія Мельника" width="500" height="500" loading="lazy" class="aspect-square w-full object-cover object-top">
+            <div class="space-y-1 p-5">
+              <h4 class="text-lg font-bold">Андрій Мельник</h4>
+              <p class="text-sm font-semibold text-primary">Хірург</p>
+              <p class="text-sm text-muted">Стаж 9 років. Стерилізація, планові операції.</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="h-full overflow-hidden rounded-2xl border border-accent bg-white shadow-card transition-shadow hover:shadow-lg">
+            <img src="https://images.unsplash.com/photo-1781296134652-1f9ad66dd29a?auto=format&fit=crop&crop=faces&w=500&h=500&q=75" alt="Портрет лікарки Марти Савчук" width="500" height="500" loading="lazy" class="aspect-square w-full object-cover object-top">
+            <div class="space-y-1 p-5">
+              <h4 class="text-lg font-bold">Марта Савчук</h4>
+              <p class="text-sm font-semibold text-primary">Вакцинація та профілактика</p>
+              <p class="text-sm text-muted">Стаж 6 років. Календар щеплень, чипування.</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="h-full overflow-hidden rounded-2xl border border-accent bg-white shadow-card transition-shadow hover:shadow-lg">
+            <img src="https://images.unsplash.com/photo-1612531385446-f7e6d131e1d0?auto=format&fit=crop&crop=faces&w=500&h=500&q=75" alt="Портрет лікаря Тараса Бондаря" width="500" height="500" loading="lazy" class="aspect-square w-full object-cover object-top">
+            <div class="space-y-1 p-5">
+              <h4 class="text-lg font-bold">Тарас Бондар</h4>
+              <p class="text-sm font-semibold text-primary">Діагност (УЗД, аналізи)</p>
+              <p class="text-sm text-muted">Стаж 8 років. Ультразвукова та лабораторна діагностика.</p>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= MEDIA: YouTube-відео + локальне відео ================= -->
+    <section id="media" aria-labelledby="media-title" class="mx-auto w-full max-w-[1200px] px-4 py-10 sm:px-6 lg:py-16 xl:px-0">
+      <p class="text-xs font-bold uppercase tracking-widest text-primary">Корисне відео</p>
+      <h2 id="media-title" class="my-3 text-[30px] font-bold leading-tight md:text-[36px] lg:text-[42px]">Вакцинація собак: поради ветеринара</h2>
+      <div class="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+        <!-- MEDIA: YouTube iframe, адаптивний контейнер .video-frame (aspect-ratio 16/9) -->
+        <div class="video-frame lg:col-span-2">
+          <iframe src="https://www.youtube-nocookie.com/embed/MPEBSHTHaZ8" title="Вакцинація собак: правила та як часто треба робити щеплення (Royal Canin Ukraine)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <!-- MEDIA: нативне відео (autoplay + muted + loop + playsinline) -->
+        <figure class="overflow-hidden rounded-2xl bg-secondary">
+          <video autoplay muted loop playsinline preload="metadata" aria-label="Анімований талісман ZooVet" class="aspect-square w-full object-cover">
+            <source src="assets/video/hero-video.mp4" type="video/mp4">
+          </video>
+          <figcaption class="px-4 py-2 text-xs">Талісман ZooVet — турбота про ваших улюбленців</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= КОНТАКТИ: карта + інформер погоди ================= -->
+    <section id="contact" aria-labelledby="contact-title" class="mx-auto w-full max-w-[1200px] px-4 py-10 sm:px-6 lg:py-16 xl:px-0">
+      <p class="text-xs font-bold uppercase tracking-widest text-primary">Як нас знайти</p>
+      <h2 id="contact-title" class="my-3 text-[30px] font-bold leading-tight md:text-[36px] lg:text-[42px]">Контакти та розташування</h2>
+      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <!-- MEDIA: Google Maps iframe, адаптивний контейнер .map-frame -->
+        <div class="map-frame lg:col-span-2">
+          <iframe src="https://maps.google.com/maps?q=%D0%B2%D1%83%D0%BB.%20%D0%97%D0%B5%D0%BB%D0%B5%D0%BD%D0%B0%2025%2C%20%D0%9B%D1%8C%D0%B2%D1%96%D0%B2&z=16&hl=uk&output=embed" title="Карта: ZooVet, м. Львів, вул. Зелена, 25" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <aside aria-label="Контакти та погода" class="flex flex-col gap-5">
+          <address class="space-y-2 rounded-2xl bg-accent p-5 not-italic">
+            <p><strong>Адреса:</strong> м. Львів, вул. Зелена, 25</p>
+            <p><strong>Телефон:</strong> <a href="tel:+380320000000" class="font-bold text-primary underline hover:text-hover">+380 (32) 000-00-00</a></p>
+            <p><strong>Графік:</strong> щодня, підтримка 24/7</p>
+          </address>
+          <!-- WIDGET: динамічний інформер погоди (weatherwidget.io), скрипт async + defer -->
+          <section class="widget-card" aria-labelledby="weather-title">
+            <h3 id="weather-title" class="text-lg font-bold">Погода для прогулянки у Львові</h3>
+            <a class="weatherwidget-io" href="https://forecast7.com/uk/49d8424d03/lviv/" data-label_1="ЛЬВІВ" data-label_2="ПОГОДА" data-days="3" data-theme="pure" data-basecolor="#FFFFFF" data-textcolor="#292024">Львів — прогноз погоди</a>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= CTA: форма запису ================= -->
+    <section id="booking" aria-labelledby="booking-title" class="bg-primary">
+      <div class="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-6 px-4 py-12 sm:px-6 md:grid-cols-2 lg:gap-12 lg:py-16 xl:px-0">
+        <div class="text-white">
+          <p class="text-xs font-bold uppercase tracking-widest text-accent">Онлайн-запис</p>
+          <h2 id="booking-title" class="my-3 text-[30px] font-bold leading-tight md:text-[36px] lg:text-[42px]">Запишіться на прийом</h2>
+          <p class="my-3 text-white/90">Залиште ім’я та телефон — адміністратор зателефонує й підбере зручний час.</p>
+          <a href="tel:+380320000000" class="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border-2 border-white px-6 py-3 text-sm font-bold text-white transition-[background-color,color] duration-200 hover:bg-white hover:text-primary focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white sm:w-auto">Зателефонувати</a>
+        </div>
+        <form name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-label="Форма онлайн-запису" class="grid min-w-0 gap-3 rounded-2xl bg-white p-4 shadow-card md:p-6">
+          <input type="hidden" name="form-name" value="booking">
+          <p class="hidden"><label>Не заповнюйте: <input name="bot-field"></label></p>
+          <label for="name" class="font-bold">Ваше ім’я</label>
+          <input id="name" name="name" autocomplete="given-name" placeholder="Ім’я" required class="min-h-12 w-full min-w-0 rounded-lg border border-border bg-white p-3 text-ink focus-visible:outline-3 focus-visible:outline-primary">
+          <label for="phone" class="font-bold">Телефон</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+380…" required class="min-h-12 w-full min-w-0 rounded-lg border border-border bg-white p-3 text-ink focus-visible:outline-3 focus-visible:outline-primary">
+          <label for="booking-service" class="font-bold">Послуга</label>
+          <select id="booking-service" name="booking-service" class="min-h-12 w-full min-w-0 rounded-lg border border-border bg-white p-3 text-ink focus-visible:outline-3 focus-visible:outline-primary">
+            <option>Вакцинація</option><option>Планова операція</option><option>Огляд</option>
+          </select>
+          <button type="submit" class="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border-2 border-primary bg-primary px-6 py-3 text-sm font-bold text-white transition-[background-color,box-shadow] duration-200 hover:bg-hover hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary sm:w-auto">Підтвердити запис</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-accent">
+    <div class="mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-6 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-4 xl:px-0">
+      <div class="space-y-3">
+        <a href="#home" class="inline-block rounded-lg"><img src="assets/images/logo.png" alt="ZooVet — на головну" width="78" height="60" loading="lazy" class="h-[60px] w-[78px] object-contain"></a>
+        <p class="text-sm">Професійна ветеринарна допомога та дбайливий підхід до кожного улюбленця.</p>
+      </div>
+      <nav aria-label="Навігація підвалу">
+        <h2 class="mb-2 font-bold">Клініка</h2>
+        <ul>
+          <li><a href="#about" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Про нас і лікарі</a></li>
+          <li><a href="#media" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Відео</a></li>
+          <li><a href="#booking" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Запис на прийом</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Послуги у підвалі">
+        <h2 class="mb-2 font-bold">Послуги</h2>
+        <ul>
+          <li><a href="#vaccination" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Вакцинація</a></li>
+          <li><a href="#surgery" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Хірургія</a></li>
+          <li><a href="#calculator" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Калькулятор</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="mb-2 font-bold">Контакти</h2>
+        <address class="space-y-2 not-italic">
+          <p>м. Львів, вул. Зелена, 25</p>
+          <a href="tel:+380320000000" class="inline-flex min-h-11 items-center font-bold text-primary underline hover:text-hover">+380 (32) 000-00-00</a>
+          <p class="text-sm">Підтримка 24/7</p>
+        </address>
+      </div>
+    </div>
+    <div class="mx-auto flex w-full max-w-[1200px] flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-4 text-sm sm:px-6 xl:px-0">
+      <p>© 2026 ZooVet · Фото: <a href="https://unsplash.com" class="underline hover:text-primary">Unsplash</a></p>
+      <a href="#home" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">До початку ↑</a>
+    </div>
+  </footer>
+
+  <!-- WIDGET: скрипт інформера погоди, завантажується асинхронно і не блокує сторінку -->
+  <script src="https://weatherwidget.io/js/widget.min.js" async defer></script>
+</body>
+</html>
