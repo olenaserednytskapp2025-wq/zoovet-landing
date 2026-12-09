@@ -1,0 +1,99 @@
+/* ZooVet — ЛР №7–9. Лише змінні та правила для вбудованих медіа (iframe), кадрування Hero і доступність. */
+:root {
+  --media-radius: 16px;
+  --media-shadow: 0 8px 24px rgb(41 32 36 / 12%);
+  --media-max-width: 960px;
+  --map-height: 450px;
+  --map-height-mobile: 320px;
+  --widget-bg: #ffffff;
+  --widget-text: #292024;
+  --widget-border: #b5d8cc;
+  --widget-radius: 16px;
+}
+
+.hero-image { height: clamp(280px, 38vw, 450px); object-position: center 40%; }
+
+/* MEDIA: адаптивний контейнер YouTube-відео 16:9 */
+.video-frame {
+  position: relative;
+  width: 100%;
+  max-width: var(--media-max-width);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--media-radius);
+  box-shadow: var(--media-shadow);
+}
+
+/* MEDIA: адаптивний контейнер Google Maps */
+.map-frame {
+  position: relative;
+  width: 100%;
+  height: var(--map-height-mobile);
+  overflow: hidden;
+  border-radius: var(--media-radius);
+  box-shadow: var(--media-shadow);
+}
+@media (min-width: 768px) { .map-frame { height: var(--map-height); } }
+
+/* Спільне правило для обох iframe (DRY) */
+.video-frame iframe,
+.map-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* WIDGET: картка інформера погоди */
+.widget-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  background: var(--widget-bg);
+  color: var(--widget-text);
+  border: 2px solid var(--widget-border);
+  border-radius: var(--widget-radius);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.widget-card:hover { transform: translateY(-4px); box-shadow: var(--media-shadow); }
+
+:focus-visible { outline: 3px solid #800020; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } .widget-card:hover { transform: none; } }
+
+/* ===== ЛР №9: форма зворотного зв'язку ===== */
+/* Кольори рамок (border-gray-300 / border-red-500 / border-green-500) перемикає validation.js класами Tailwind.
+   Тут — лише іконка стану всередині поля, яку зручніше задати через data-state на обгортці .field. */
+:root {
+  --field-error: #dc2626;   /* red-600 */
+  --field-success: #16a34a; /* green-600 */
+}
+.field-icon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 22px;
+  height: 22px;
+  transform: translateY(-50%);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  pointer-events: none;
+}
+.field-icon--top { top: 14px; transform: none; }
+.field[data-state="success"] .field-icon { display: flex; background: var(--field-success); }
+.field[data-state="success"] .field-icon::before { content: "✓"; }
+.field[data-state="error"] .field-icon { display: flex; background: var(--field-error); }
+.field[data-state="error"] .field-icon::before { content: "!"; }
+
+/* Поля форми мають власний фокус (рамка primary + кільце), тож глобальну обвідку :focus-visible для них вимикаємо */
+.form-input:focus-visible { outline: none; }
+
+/* Фокус у полі з помилкою — червоне «кільце», щоб стан error не губився під фокусом */
+.field[data-state="error"] .form-input:focus { box-shadow: 0 0 0 4px rgb(220 38 38 / 18%); border-color: var(--field-error); }
+.field[data-state="success"] .form-input:focus { box-shadow: 0 0 0 4px rgb(22 163 74 / 18%); border-color: var(--field-success); }
+
+/* Модальне вікно: м'яка поява картки */
+#successModal.flex .modal-card { animation: modal-in .2s ease-out; }
+@keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #successModal.flex .modal-card { animation: none; } }

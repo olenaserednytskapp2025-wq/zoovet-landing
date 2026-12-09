@@ -27,8 +27,9 @@
       --shadow-card: 0 8px 24px rgb(41 32 36 / 8%);
     }
   </style>
-  <link rel="stylesheet" href="custom-styles.css">
-  <script src="js/menu.js" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/menu.js" defer></script>
+  <script src="assets/js/validation.js" defer></script>
 </head>
 <body class="bg-white text-ink font-sans leading-relaxed">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-3">До основного вмісту</a>
@@ -273,29 +274,116 @@
       </div>
     </section>
 
-    <!-- ================= CTA: форма запису ================= -->
+    <!-- ================= ЛР №9: адаптивна форма зворотного зв'язку з клієнтською валідацією ================= -->
     <section id="booking" aria-labelledby="booking-title" class="bg-primary">
-      <div class="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-6 px-4 py-12 sm:px-6 md:grid-cols-2 lg:gap-12 lg:py-16 xl:px-0">
-        <div class="text-white">
-          <p class="text-xs font-bold uppercase tracking-widest text-accent">Онлайн-запис</p>
-          <h2 id="booking-title" class="my-3 text-[30px] font-bold leading-tight md:text-[36px] lg:text-[42px]">Запишіться на прийом</h2>
-          <p class="my-3 text-white/90">Залиште ім’я та телефон — адміністратор зателефонує й підбере зручний час.</p>
+      <div class="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-start gap-6 px-4 py-12 sm:px-6 lg:grid-cols-[2fr_3fr] lg:gap-12 lg:py-16 xl:px-0">
+        <div class="text-white lg:sticky lg:top-28">
+          <p class="text-xs font-bold uppercase tracking-widest text-accent">Онлайн-запис і зворотний зв’язок</p>
+          <h2 id="booking-title" class="my-3 text-[30px] font-bold leading-tight md:text-[36px] lg:text-[42px]">Напишіть нам</h2>
+          <p class="my-3 text-white/90">Запишіться на прийом або поставте запитання лікарю. Адміністратор відповість на email або зателефонує й підбере зручний час.</p>
+          <ul class="my-5 space-y-2 text-white/90">
+            <li class="flex gap-2"><span aria-hidden="true" class="text-accent">✓</span> Відповідаємо протягом робочого дня</li>
+            <li class="flex gap-2"><span aria-hidden="true" class="text-accent">✓</span> Термінові випадки — телефоном 24/7</li>
+          </ul>
           <a href="tel:+380320000000" class="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border-2 border-white px-6 py-3 text-sm font-bold text-white transition-[background-color,color] duration-200 hover:bg-white hover:text-primary focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white sm:w-auto">Зателефонувати</a>
         </div>
-        <form name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-label="Форма онлайн-запису" class="grid min-w-0 gap-3 rounded-2xl bg-white p-4 shadow-card md:p-6">
-          <input type="hidden" name="form-name" value="booking">
-          <p class="hidden"><label>Не заповнюйте: <input name="bot-field"></label></p>
-          <label for="name" class="font-bold">Ваше ім’я</label>
-          <input id="name" name="name" autocomplete="given-name" placeholder="Ім’я" required class="min-h-12 w-full min-w-0 rounded-lg border border-border bg-white p-3 text-ink focus-visible:outline-3 focus-visible:outline-primary">
-          <label for="phone" class="font-bold">Телефон</label>
-          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+380…" required class="min-h-12 w-full min-w-0 rounded-lg border border-border bg-white p-3 text-ink focus-visible:outline-3 focus-visible:outline-primary">
-          <label for="booking-service" class="font-bold">Послуга</label>
-          <select id="booking-service" name="booking-service" class="min-h-12 w-full min-w-0 rounded-lg border border-border bg-white p-3 text-ink focus-visible:outline-3 focus-visible:outline-primary">
-            <option>Вакцинація</option><option>Планова операція</option><option>Огляд</option>
-          </select>
-          <button type="submit" class="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border-2 border-primary bg-primary px-6 py-3 text-sm font-bold text-white transition-[background-color,box-shadow] duration-200 hover:bg-hover hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary sm:w-auto">Підтвердити запис</button>
+
+        <!-- novalidate: вбудовані «бульбашки» браузера вимкнено, перевірку й тексти помилок дає validation.js.
+             Атрибути required / type / minlength залишено для семантики та на випадок вимкненого JS. -->
+        <form id="feedbackForm" name="feedback" novalidate aria-labelledby="form-title" class="min-w-0 rounded-2xl bg-white p-5 shadow-card md:p-8">
+          <h3 id="form-title" class="text-xl font-bold md:text-2xl">Форма зворотного зв’язку</h3>
+          <p class="mt-1 text-sm text-muted">Поля, позначені <span class="font-bold text-primary" aria-hidden="true">*</span><span class="sr-only">зірочкою</span>, обов’язкові.</p>
+
+          <div class="mt-6 grid grid-cols-1 gap-x-5 gap-y-4 md:grid-cols-2">
+            <!-- Ім'я -->
+            <div class="field min-w-0">
+              <label for="username" class="mb-1.5 block font-semibold">Ім’я <span class="text-primary" aria-hidden="true">*</span></label>
+              <div class="relative">
+                <input id="username" name="username" type="text" autocomplete="name" required minlength="2" maxlength="50"
+                       aria-describedby="nameError" aria-invalid="false"
+                       class="form-input min-h-12 w-full rounded-lg border border-gray-300 bg-white py-3 pr-11 pl-3 text-base text-ink transition-[border-color,box-shadow] duration-150 hover:border-gray-400 focus:border-primary focus:ring-4 focus:ring-primary/25 focus:outline-none">
+                <span class="field-icon" aria-hidden="true"></span>
+              </div>
+              <p id="nameError" class="error-text mt-1.5 hidden text-sm font-medium text-red-700" aria-live="polite"></p>
+            </div>
+
+            <!-- Email -->
+            <div class="field min-w-0">
+              <label for="email" class="mb-1.5 block font-semibold">Email <span class="text-primary" aria-hidden="true">*</span></label>
+              <div class="relative">
+                <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254"
+                       aria-describedby="emailHint emailError" aria-invalid="false"
+                       class="form-input min-h-12 w-full rounded-lg border border-gray-300 bg-white py-3 pr-11 pl-3 text-base text-ink transition-[border-color,box-shadow] duration-150 hover:border-gray-400 focus:border-primary focus:ring-4 focus:ring-primary/25 focus:outline-none">
+                <span class="field-icon" aria-hidden="true"></span>
+              </div>
+              <p id="emailHint" class="mt-1.5 text-xs text-muted">Наприклад: name@gmail.com</p>
+              <p id="emailError" class="error-text mt-1 hidden text-sm font-medium text-red-700" aria-live="polite"></p>
+            </div>
+
+            <!-- Телефон -->
+            <div class="field min-w-0">
+              <label for="phone" class="mb-1.5 block font-semibold">Телефон <span class="text-primary" aria-hidden="true">*</span></label>
+              <div class="relative">
+                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20"
+                       aria-describedby="phoneHint phoneError" aria-invalid="false"
+                       class="form-input min-h-12 w-full rounded-lg border border-gray-300 bg-white py-3 pr-11 pl-3 text-base text-ink transition-[border-color,box-shadow] duration-150 hover:border-gray-400 focus:border-primary focus:ring-4 focus:ring-primary/25 focus:outline-none">
+                <span class="field-icon" aria-hidden="true"></span>
+              </div>
+              <p id="phoneHint" class="mt-1.5 text-xs text-muted" aria-live="polite">Формат: +380XXXXXXXXX</p>
+              <p id="phoneError" class="error-text mt-1 hidden text-sm font-medium text-red-700" aria-live="polite"></p>
+            </div>
+
+            <!-- Тема (необов'язкове поле, без валідації) -->
+            <div class="field min-w-0">
+              <label for="topic" class="mb-1.5 block font-semibold">Тема звернення</label>
+              <select id="topic" name="topic"
+                      class="min-h-12 w-full rounded-lg border border-gray-300 bg-white p-3 text-base text-ink transition-[border-color,box-shadow] duration-150 hover:border-gray-400 focus:border-primary focus:ring-4 focus:ring-primary/25 focus:outline-none">
+                <option>Запис на прийом</option>
+                <option>Вакцинація</option>
+                <option>Планова операція</option>
+                <option>Запитання лікарю</option>
+                <option>Інше</option>
+              </select>
+            </div>
+
+            <!-- Повідомлення -->
+            <div class="field min-w-0 md:col-span-2">
+              <label for="message" class="mb-1.5 block font-semibold">Повідомлення <span class="text-primary" aria-hidden="true">*</span></label>
+              <div class="relative">
+                <textarea id="message" name="message" rows="5" required minlength="10" maxlength="1000"
+                          aria-describedby="messageHint messageError" aria-invalid="false"
+                          class="form-input block min-h-32 w-full resize-y rounded-lg border border-gray-300 bg-white py-3 pr-11 pl-3 text-base text-ink transition-[border-color,box-shadow] duration-150 hover:border-gray-400 focus:border-primary focus:ring-4 focus:ring-primary/25 focus:outline-none"></textarea>
+                <span class="field-icon field-icon--top" aria-hidden="true"></span>
+              </div>
+              <div class="mt-1.5 flex justify-between gap-3 text-xs text-muted">
+                <p id="messageHint">Опишіть ситуацію: вид тварини, вік, що турбує (мінімум 10 символів).</p>
+                <p id="messageCounter" class="shrink-0 tabular-nums" aria-hidden="true">0 / 1000</p>
+              </div>
+              <p id="messageError" class="error-text mt-1 hidden text-sm font-medium text-red-700" aria-live="polite"></p>
+            </div>
+
+            <!-- Згода -->
+            <div class="field min-w-0 md:col-span-2">
+              <div class="flex items-start gap-3">
+                <input id="agreement" name="agreement" type="checkbox" required
+                       aria-describedby="agreementError" aria-invalid="false"
+                       class="mt-0.5 size-6 shrink-0 cursor-pointer rounded accent-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <label for="agreement" class="cursor-pointer text-sm leading-6">Я погоджуюся з <a href="#privacy" class="font-semibold text-primary underline hover:text-hover">політикою конфіденційності</a> та обробкою персональних даних <span class="text-primary" aria-hidden="true">*</span></label>
+              </div>
+              <p id="agreementError" class="error-text mt-1.5 hidden text-sm font-medium text-red-700" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <button id="submitBtn" type="submit" class="mt-6 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg border-2 border-primary bg-primary px-8 py-3 font-bold text-white transition-[background-color,box-shadow,opacity] duration-200 hover:bg-hover hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary disabled:cursor-wait disabled:opacity-70 md:w-auto">Надіслати</button>
+          <p id="formStatus" class="sr-only" role="status" aria-live="polite"></p>
         </form>
       </div>
+    </section>
+
+    <!-- Коротка політика конфіденційності (посилання з чекбокса згоди) -->
+    <section id="privacy" aria-labelledby="privacy-title" class="mx-auto w-full max-w-[1200px] px-4 py-8 sm:px-6 xl:px-0">
+      <h2 id="privacy-title" class="text-lg font-bold">Політика конфіденційності</h2>
+      <p class="mt-2 max-w-3xl text-sm text-muted">Дані з форми (ім’я, email, телефон, повідомлення) використовуються лише для зв’язку щодо вашого звернення й не передаються третім особам. Навчальна версія сайту: форма перевіряє дані в браузері й не надсилає їх на сервер.</p>
     </section>
   </main>
 
@@ -336,6 +424,20 @@
       <a href="#home" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">До початку ↑</a>
     </div>
   </footer>
+
+  <!-- ================= ЛР №9: модальне вікно успіху ================= -->
+  <!-- hidden ↔ flex перемикає validation.js. Оверлей fixed inset-0 перекриває всю сторінку. -->
+  <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 p-4 backdrop-blur-sm" aria-hidden="true">
+    <div role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText"
+         class="modal-card relative w-full max-w-md rounded-2xl bg-white p-6 text-center shadow-2xl sm:p-8">
+      <div class="mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-accent text-success" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <h2 id="modalTitle" class="text-2xl font-bold">Дякуємо!</h2>
+      <p id="modalText" class="mt-2 text-muted">Форма успішно пройшла клієнтську валідацію. Демонстрація успішного надсилання: у навчальній версії дані не передаються на сервер.</p>
+      <button id="modalClose" type="button" class="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-lg border-2 border-primary bg-primary px-6 py-3 font-bold text-white transition-colors hover:bg-hover focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary">Закрити</button>
+    </div>
+  </div>
 
   <!-- WIDGET: скрипт інформера погоди, завантажується асинхронно і не блокує сторінку -->
   <script src="https://weatherwidget.io/js/widget.min.js" async defer></script>
