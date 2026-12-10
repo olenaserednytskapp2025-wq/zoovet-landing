@@ -220,3 +220,90 @@
   .gallery-link > img { transition: none; }
   .gallery-link:hover > img { transform: none; }
 }
+
+/* ===================================================================
+   Темна тема (html.dark). Перемикач — кнопка #theme-toggle у шапці, логіка — assets/js/theme.js.
+   Нейтральні токени дизайн-системи (ink, muted, border, background…) перевизначаються як CSS-змінні;
+   фірмовий бордовий лишається для заливок кнопок, а для тексту на темному тлі світлішає до #ff9fb3 (контраст ≥ 4.5:1).
+   =================================================================== */
+html.dark {
+  color-scheme: dark;                     /* темні скролбари, поля форм, календарі */
+  --color-ink: #f3ecee;
+  --color-muted: #c9bcc1;
+  --color-border: #8a7a80;
+  --color-background: #2a2125;
+  --color-secondary: #3d2c26;
+  --color-primary: #ff9fb3;               /* текст, рамки, фокус, checkbox */
+  --color-success: #7fd8a6;
+  --color-gray-300: #5a4c52;
+  --color-gray-400: #7a6a70;
+  --color-red-50: #3b1a20;
+  --color-red-300: #8a3a46;
+  --color-red-700: #ff9a9a;
+  --dark-page: #171214;
+  --dark-surface: #221b1e;
+  --dark-accent: #1f3d35;
+  --widget-bg: var(--dark-surface);
+  --widget-text: #f3ecee;
+  --widget-border: #2f5a4e;
+  --swiper-theme-color: #ff9fb3;
+  --swiper-pagination-bullet-inactive-color: #8a7a80;
+}
+/* Поверхні */
+html.dark .bg-white { background-color: var(--dark-surface); }
+html.dark body.bg-white { background-color: var(--dark-page); }
+html.dark .bg-white\/95 { background-color: rgb(23 18 20 / 95%); }
+html.dark .focus\:bg-white:focus { background-color: var(--dark-surface); }
+html.dark .bg-accent { background-color: var(--dark-accent); }
+html.dark .hover\:bg-accent:hover { background-color: var(--dark-accent); }
+html.dark .hover\:bg-white:hover { background-color: var(--dark-surface); }
+/* Кнопки з бордовою заливкою лишаються бордовими з білим текстом (контраст 10:1) */
+html.dark .bg-primary,
+html.dark .has-\[\:checked\]\:bg-primary:has(:checked),
+html.dark .disabled\:hover\:bg-primary:disabled:hover { background-color: #800020; }
+html.dark .bg-primary.border-primary { border-color: #800020; }
+html.dark .hover\:bg-hover:hover { background-color: #a0284a; border-color: #a0284a; }
+html.dark .hover\:text-hover:hover { color: #ffc6d2; }
+html.dark .text-accent { color: #b5d8cc; }
+html.dark .shadow-card, html.dark .shadow-sm { --tw-shadow-color: rgb(0 0 0 / 40%); }
+/* Логотип бордовий на прозорому тлі — даємо йому світлу «плашку», щоб він не губився */
+html.dark .site-logo img { background: #fff8f4; border-radius: 12px; padding: 4px; }
+/* Власні компоненти зі styles.css */
+html.dark :focus-visible { outline-color: #ff9fb3; }
+html.dark .typed-line .typed-cursor { color: #ff9fb3; }
+html.dark .gallery-link { background: #3d2c26; }
+html.dark .gallery-badge { background: var(--dark-surface); color: #f3ecee; }
+html.dark .review-card { background: var(--dark-surface); border-color: #2f5a4e; box-shadow: 0 8px 24px rgb(0 0 0 / 35%); }
+html.dark .review-tag { background: var(--dark-accent); color: #f3ecee; }
+html.dark .review-tag img, html.dark .bg-accent img[src$=".svg"] { filter: invert(1) hue-rotate(180deg); }
+html.dark .slider-btn { background: var(--dark-surface); color: #ff9fb3; border-color: #ff9fb3; }
+html.dark .slider-btn:hover { background: #800020; color: #fff; border-color: #800020; }
+html.dark .reviews-pagination .swiper-pagination-bullet { background-color: #8a7a80; }
+html.dark .reviews-pagination .swiper-pagination-bullet-active { background-color: #ff9fb3; }
+html.dark .weather-now { color: #f3ecee; }
+html.dark .weather-temp { color: #ff9fb3; }
+html.dark .weather-day { background: var(--dark-page); }
+html.dark iframe { filter: none; }
+
+/* Кнопка перемикання теми: зона дотику 44×44 px */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px;
+  border: 1px solid var(--color-border, #88777d);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-primary, #800020);
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+.theme-toggle:hover { background: var(--color-background, #fff8f4); }
+.theme-toggle .icon-sun { display: none; }
+html.dark .theme-toggle .icon-sun { display: block; }
+html.dark .theme-toggle .icon-moon { display: none; }
+/* Мобільна шапка: логотип ліворуч, «бургер» і перемикач теми праворуч поруч */
+@media (max-width: 767.98px) {
+  .site-logo { margin-right: auto; }
+  #menu-toggle { order: 1; }  /* порядок як у DOM — збігається з порядком переходу по Tab */
+  .theme-toggle { order: 2; }
+  #site-nav { order: 3; }
+}
