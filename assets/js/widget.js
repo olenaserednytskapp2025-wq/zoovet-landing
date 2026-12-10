@@ -18,9 +18,15 @@
   // ---------- Бізнес-правила ----------
   const SERVICES = Object.freeze({
     vaccination: { label: 'Вакцинація', price: 450, topic: 'Вакцинація' },
-    surgery:     { label: 'Стерилізація / кастрація', price: 1800, topic: 'Планова операція' },
-    dental:      { label: 'Чистка зубів (УЗ)', price: 1200, topic: 'Запис на прийом' },
     diagnostics: { label: 'Огляд і консультація', price: 350, topic: 'Запис на прийом' },
+    dental:      { label: 'Чистка зубів (УЗ)', price: 1200, topic: 'Запис на прийом' },
+    // Хірургія: ціна «від» — для кота до 5 кг, включає наркоз, знеболення та моніторинг під час операції
+    surgery:             { label: 'Стерилізація / кастрація', price: 1800, topic: 'Планова операція' },
+    'surgery-wound':     { label: 'Обробка та ушивання рани', price: 900, topic: 'Планова операція' },
+    'surgery-eye':       { label: 'Офтальмологічна операція', price: 2200, topic: 'Планова операція' },
+    'surgery-soft':      { label: 'Видалення новоутворення', price: 2600, topic: 'Планова операція' },
+    'surgery-abdominal': { label: 'Порожнинна операція', price: 4200, topic: 'Планова операція' },
+    'surgery-ortho':     { label: 'Ортопедична операція', price: 5500, topic: 'Планова операція' },
   });
   const PETS = Object.freeze({
     cat: { label: 'кіт', k: 1 },
@@ -30,6 +36,8 @@
     blood: { label: 'Загальний аналіз крові', price: 450 },
     chip:  { label: 'Чипування', price: 350 },
     home:  { label: 'Виклик лікаря додому', price: 600 },
+    stay:  { label: 'Стаціонар після операції (1 доба)', price: 800 },
+    cone:  { label: 'Захисний комір або попона', price: 250 },
   });
   const WEIGHT_MIN = 0.5;
   const WEIGHT_MAX = 80;
@@ -205,6 +213,21 @@
       if (booking) booking.scrollIntoView({ behavior: 'smooth', block: 'start' });
       const firstField = document.getElementById('username');
       if (firstField) firstField.focus({ preventScroll: true });
+    });
+
+    // Кнопки «Розрахувати» в картках послуг і цінах на хірургію (data-calc-service) одразу обирають послугу в калькуляторі
+    const select = el['service-type'];
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('[data-calc-service]');
+      if (!link) return;
+      const key = link.dataset.calcService;
+      if (!Object.prototype.hasOwnProperty.call(SERVICES, key)) return; // невідоме значення ігноруємо
+      select.value = key;
+      update();
+      form.classList.remove('calc-flash');
+      void form.offsetWidth;            // перезапуск CSS-анімації підсвічування
+      form.classList.add('calc-flash');
+      setTimeout(() => select.focus({ preventScroll: true }), 400);
     });
 
     update(); // початковий розрахунок за значеннями за замовчуванням

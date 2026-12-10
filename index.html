@@ -19,6 +19,8 @@
       if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
         document.documentElement.classList.add('dark');
       }
+      // Анімації появи (assets/js/animations.js): ховаємо блоки лише коли JS увімкнено й рух не обмежено
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-anim');
     })();
   </script>
   <meta property="og:type" content="website">
@@ -75,7 +77,7 @@
           </button>
           <ul id="services-menu" class="hidden rounded-xl border border-border bg-white p-2 md:absolute md:top-full md:left-0 md:min-w-56 md:shadow-lg">
             <li><a href="#vaccination" class="inline-flex min-h-11 w-full items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Вакцинація</a></li>
-            <li><a href="#surgery" class="inline-flex min-h-11 w-full items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Хірургія</a></li>
+            <li><a href="#surgery-prices" class="inline-flex min-h-11 w-full items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Хірургія</a></li>
             <li><a href="#diagnostics" class="inline-flex min-h-11 w-full items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Огляд і діагностика</a></li>
             <li><a href="#services" class="inline-flex min-h-11 w-full items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Усі послуги</a></li>
           </ul>
@@ -96,43 +98,62 @@
   </header>
 
   <main id="main">
-    <!-- ================= HERO ================= -->
-    <section id="home" aria-labelledby="hero-title" class="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-6 px-4 py-8 sm:px-6 md:grid-cols-2 lg:gap-12 lg:pt-12 xl:px-0">
-      <div class="min-w-0 space-y-4 md:order-2">
-        <p class="text-xs font-bold uppercase tracking-widest text-primary">Ветеринарна клініка · Львів</p>
-        <!-- ЛР №10: Typed.js. Скрінрідер читає повний статичний заголовок (sr-only),
-             а анімований рядок прихований від нього (aria-hidden), щоб не зачитувався по літері. -->
-        <h1 id="hero-title" class="text-[28px] font-bold leading-tight sm:text-[34px] lg:text-[44px]">
-          <span class="sr-only">Професійна ветеринарна допомога для вашого улюбленця</span>
-          <span aria-hidden="true">Професійна ветеринарна допомога для <span class="typed-line block min-h-[1.25em] text-primary"><span id="typed-text">вашого улюбленця</span></span></span>
-        </h1>
-        <p class="text-muted">Кваліфіковані лікарі, точна діагностика та цілодобова підтримка. Дізнайтеся орієнтовну вартість до візиту й запишіться онлайн.</p>
-        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a href="#calculator" class="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg border-2 border-primary bg-primary px-6 py-3 text-sm font-bold text-white transition-[background-color,box-shadow] duration-200 hover:bg-hover hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary sm:w-auto">Розрахувати вартість <span aria-hidden="true">→</span></a>
-          <a href="#booking" class="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border-2 border-primary bg-white px-6 py-3 text-sm font-bold text-primary transition-[background-color,box-shadow] duration-200 hover:bg-accent hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary sm:w-auto">Записатися</a>
+    <!-- ================= HERO: повноширинний фото-банер ================= -->
+    <!-- Фото — звичайний <img> (а не background-image), щоб браузер рано знайшов LCP-зображення і підібрав розмір через srcset.
+         <picture>: на смартфоні — вертикальне кадрування, на планшеті й комп'ютері — широке. -->
+    <section id="home" aria-labelledby="hero-title" class="hero-banner">
+      <picture>
+        <source media="(max-width: 767px)" srcset="https://images.unsplash.com/photo-1654895716780-b4664497420d?auto=format&fit=crop&q=70&w=600&h=820 600w, https://images.unsplash.com/photo-1654895716780-b4664497420d?auto=format&fit=crop&q=70&w=900&h=1200 900w" sizes="100vw">
+        <img src="https://images.unsplash.com/photo-1654895716780-b4664497420d?auto=format&fit=crop&q=70&w=1600&h=800" srcset="https://images.unsplash.com/photo-1654895716780-b4664497420d?auto=format&fit=crop&q=70&w=1200&h=620 1200w, https://images.unsplash.com/photo-1654895716780-b4664497420d?auto=format&fit=crop&q=70&w=1600&h=800 1600w, https://images.unsplash.com/photo-1654895716780-b4664497420d?auto=format&fit=crop&q=70&w=2200&h=1000 2200w" sizes="100vw" alt="Чихуахуа на огляді у ветеринарному кабінеті, лікарка тримає собаку" width="1600" height="800" fetchpriority="high" class="hero-banner__img">
+      </picture>
+      <div class="hero-banner__overlay" aria-hidden="true"></div>
+      <span class="hero-paw hero-paw--1" aria-hidden="true">🐾</span>
+      <span class="hero-paw hero-paw--2" aria-hidden="true">🐾</span>
+      <div class="hero-banner__content">
+        <div class="hero-banner__text">
+          <p class="hero-eyebrow">Ветеринарна клініка · Львів · 24/7</p>
+          <!-- ЛР №10: Typed.js. Скрінрідер читає повний статичний заголовок (sr-only),
+               а анімований рядок прихований від нього (aria-hidden), щоб не зачитувався по літері. -->
+          <h1 id="hero-title" class="hero-title">
+            <span class="sr-only">Професійна ветеринарна допомога для вашого улюбленця</span>
+            <span aria-hidden="true">Професійна ветеринарна допомога для <span class="typed-line block min-h-[1.25em]"><span id="typed-text">вашого улюбленця</span></span></span>
+          </h1>
+          <p class="hero-lead">Кваліфіковані лікарі, сучасна хірургія, точна діагностика та цілодобова підтримка. Дізнайтеся орієнтовну вартість до візиту й запишіться онлайн.</p>
+          <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href="#calculator" class="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg border-2 border-primary bg-primary px-6 py-3 text-sm font-bold text-white transition-[background-color,box-shadow] duration-200 hover:bg-hover hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white sm:w-auto">Розрахувати вартість <span aria-hidden="true">→</span></a>
+            <a href="#booking" class="hero-btn-ghost">Записатися на прийом</a>
+          </div>
+          <ul class="hero-chips" aria-label="Коротко про клініку">
+            <li><span aria-hidden="true">★</span> 4,9 з 5 — відгуки власників</li>
+            <li><span aria-hidden="true">✚</span> Власне хірургічне відділення</li>
+            <li><span aria-hidden="true">🐾</span> Підхід Fear Free</li>
+          </ul>
         </div>
       </div>
-      <figure class="relative overflow-hidden rounded-2xl bg-secondary md:order-1">
-        <img src="https://images.unsplash.com/photo-1654895716780-b4664497420d?auto=format&fit=crop&w=900&q=75" srcset="https://images.unsplash.com/photo-1654895716780-b4664497420d?auto=format&fit=crop&w=480&q=75 480w, https://images.unsplash.com/photo-1654895716780-b4664497420d?auto=format&fit=crop&w=720&q=75 720w, https://images.unsplash.com/photo-1654895716780-b4664497420d?auto=format&fit=crop&w=900&q=75 900w" sizes="(min-width: 1200px) 576px, (min-width: 768px) 50vw, 100vw" alt="Чихуахуа на огляді у ветеринарному кабінеті, лікарка тримає собаку" width="900" height="900" fetchpriority="high" class="hero-image w-full object-cover">
-        <figcaption class="absolute bottom-4 left-4 rounded-full bg-white px-3 py-2 text-xs font-bold text-success">● Турбота без стресу</figcaption>
-      </figure>
+      <p class="hero-float-card" aria-hidden="true"><span class="hero-float-card__dot"></span>Турбота без стресу</p>
+      <a href="#stats" class="hero-scroll" aria-label="Прокрутити до переваг клініки"><span aria-hidden="true">⌄</span></a>
     </section>
 
-    <!-- ================= ПЕРЕВАГИ (3 окремі картки) ================= -->
-    <section aria-labelledby="benefits-title" class="mx-auto w-full max-w-[1200px] px-4 py-4 sm:px-6 xl:px-0">
+    <!-- ================= ПЕРЕВАГИ: анімовані лічильники (assets/js/animations.js) ================= -->
+    <!-- У розмітці — фінальні числа: без JavaScript, для пошукових роботів і скрінрідерів усе коректно. -->
+    <section id="stats" aria-labelledby="benefits-title" class="mx-auto w-full max-w-[1200px] px-4 pt-8 sm:px-6 xl:px-0">
       <h2 id="benefits-title" class="sr-only">Переваги ZooVet</h2>
-      <ul class="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
-        <li class="flex items-center gap-4 rounded-2xl bg-accent p-5 sm:flex-col sm:text-center">
-          <span aria-hidden="true" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-2xl">🕑</span>
-          <p class="flex flex-col"><strong class="text-[22px] font-bold text-primary">24/7</strong><span class="text-sm">Підтримка власників</span></p>
+      <ul class="stats-grid">
+        <li class="stat-card" style="--d:0">
+          <span aria-hidden="true" class="stat-card__icon">🩺</span>
+          <p><strong class="stat-card__num" data-count="12" data-suffix="+">12+</strong><span>років досвіду лікарів</span></p>
         </li>
-        <li class="flex items-center gap-4 rounded-2xl bg-accent p-5 sm:flex-col sm:text-center">
-          <span aria-hidden="true" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-2xl">🧮</span>
-          <p class="flex flex-col"><strong class="text-[22px] font-bold text-primary">3 кроки</strong><span class="text-sm">До розрахунку вартості</span></p>
+        <li class="stat-card" style="--d:1">
+          <span aria-hidden="true" class="stat-card__icon">🐶</span>
+          <p><strong class="stat-card__num" data-count="5800" data-suffix="+">5 800+</strong><span>вилікуваних пацієнтів</span></p>
         </li>
-        <li class="flex items-center gap-4 rounded-2xl bg-accent p-5 sm:flex-col sm:text-center">
-          <span aria-hidden="true" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-2xl">🐾</span>
-          <p class="flex flex-col"><strong class="text-[22px] font-bold text-primary">Fear Free</strong><span class="text-sm">Дбайливий підхід</span></p>
+        <li class="stat-card" style="--d:2">
+          <span aria-hidden="true" class="stat-card__icon">✂️</span>
+          <p><strong class="stat-card__num" data-count="1300" data-suffix="+">1 300+</strong><span>успішних операцій</span></p>
+        </li>
+        <li class="stat-card" style="--d:3">
+          <span aria-hidden="true" class="stat-card__icon">🕑</span>
+          <p><strong class="stat-card__num">24/7</strong><span>підтримка власників</span></p>
         </li>
       </ul>
     </section>
@@ -159,10 +180,19 @@
         <div class="grid min-w-0 gap-1.5">
           <label for="service-type" class="font-bold">1. Вид послуги</label>
           <select id="service-type" name="service" class="min-h-12 w-full min-w-0 rounded-lg border border-border bg-white p-3 text-ink transition-[border-color,box-shadow] duration-150 focus:border-primary focus:ring-4 focus:ring-primary/25 focus:outline-none">
-            <option value="vaccination" selected>Вакцинація — від 450 ₴</option>
-            <option value="surgery">Стерилізація / кастрація — від 1 800 ₴</option>
-            <option value="dental">Чистка зубів (УЗ) — від 1 200 ₴</option>
-            <option value="diagnostics">Огляд і консультація — від 350 ₴</option>
+            <optgroup label="Профілактика та огляд">
+              <option value="vaccination" selected>Вакцинація — від 450 ₴</option>
+              <option value="diagnostics">Огляд і консультація — від 350 ₴</option>
+              <option value="dental">Чистка зубів (УЗ) — від 1 200 ₴</option>
+            </optgroup>
+            <optgroup label="Хірургія">
+              <option value="surgery">Стерилізація / кастрація — від 1 800 ₴</option>
+              <option value="surgery-wound">Обробка й ушивання рани — від 900 ₴</option>
+              <option value="surgery-eye">Операція на очах — від 2 200 ₴</option>
+              <option value="surgery-soft">Видалення пухлини — від 2 600 ₴</option>
+              <option value="surgery-abdominal">Порожнинна операція — від 4 200 ₴</option>
+              <option value="surgery-ortho">Ортопедія (переломи) — від 5 500 ₴</option>
+            </optgroup>
           </select>
         </div>
 
@@ -209,13 +239,21 @@
             <input id="opt-home" type="checkbox" name="extras" value="home" class="size-5 shrink-0 accent-primary">
             <span class="flex-1">Виклик лікаря додому</span><span class="whitespace-nowrap text-sm font-semibold text-muted">+600 ₴</span>
           </label>
+          <label for="opt-stay" class="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-1 hover:bg-background">
+            <input id="opt-stay" type="checkbox" name="extras" value="stay" class="size-5 shrink-0 accent-primary">
+            <span class="flex-1">Стаціонар після операції (1 доба)</span><span class="whitespace-nowrap text-sm font-semibold text-muted">+800 ₴</span>
+          </label>
+          <label for="opt-cone" class="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-1 hover:bg-background">
+            <input id="opt-cone" type="checkbox" name="extras" value="cone" class="size-5 shrink-0 accent-primary">
+            <span class="flex-1">Захисний комір або попона</span><span class="whitespace-nowrap text-sm font-semibold text-muted">+250 ₴</span>
+          </label>
         </fieldset>
 
         <!-- Результат -->
         <div id="calc-result" class="rounded-xl bg-accent p-4" aria-live="polite" aria-atomic="true">
           <p class="flex flex-wrap items-baseline justify-between gap-x-3">
             <span>Орієнтовна вартість</span>
-            <output id="total-price" for="service-type pet-cat pet-dog pet-weight opt-blood opt-chip opt-home" class="text-[32px] font-bold tabular-nums text-primary lg:text-[36px]">450 ₴</output>
+            <output id="total-price" for="service-type pet-cat pet-dog pet-weight opt-blood opt-chip opt-home opt-stay opt-cone" class="text-[32px] font-bold tabular-nums text-primary lg:text-[36px]">450 ₴</output>
           </p>
           <ul id="price-breakdown" class="mt-2 grid gap-1 border-t border-primary/20 pt-2 text-sm"></ul>
         </div>
@@ -230,29 +268,29 @@
       <p class="text-xs font-bold uppercase tracking-widest text-primary">Наші послуги</p>
       <h2 id="services-title" class="my-3 text-[30px] font-bold leading-tight md:text-[36px] lg:text-[42px]">Все необхідне для вашого улюбленця</h2>
       <ul class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <li>
+        <li class="reveal">
           <article id="vaccination" class="flex h-full min-w-0 flex-col items-start gap-3 overflow-hidden rounded-2xl border border-accent bg-white shadow-card transition-shadow hover:shadow-lg focus-within:shadow-lg">
             <img src="https://images.unsplash.com/photo-1770836037275-38b44e4b101f?auto=format&fit=crop&w=600&h=400&q=75" srcset="https://images.unsplash.com/photo-1770836037275-38b44e4b101f?auto=format&fit=crop&w=400&h=267&q=75 400w, https://images.unsplash.com/photo-1770836037275-38b44e4b101f?auto=format&fit=crop&w=600&h=400&q=75 600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw" alt="Ветеринарка робить щеплення таксі" width="600" height="400" loading="lazy" decoding="async" class="aspect-[3/2] w-full object-cover">
             <div class="flex w-full flex-1 flex-col items-start gap-3 p-6 pt-3">
               <h3 class="flex items-center gap-2 text-[22px] font-bold leading-tight"><img src="assets/icons/vaccination.svg" alt="" width="32" height="32" class="h-8 w-8">Вакцинація</h3>
               <p class="text-muted">Плановий захист і рекомендації з профілактики.</p>
               <span class="rounded-full bg-accent px-3 py-1 text-xs font-semibold">Профілактика</span>
-              <a href="#calculator" class="mt-auto inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border-2 border-primary bg-white px-6 py-3 text-sm font-bold text-primary transition-[background-color,box-shadow] duration-200 hover:bg-accent hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary">Розрахувати →</a>
+              <a href="#calculator" data-calc-service="vaccination" class="mt-auto inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border-2 border-primary bg-white px-6 py-3 text-sm font-bold text-primary transition-[background-color,box-shadow] duration-200 hover:bg-accent hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary">Розрахувати →</a>
             </div>
           </article>
         </li>
-        <li>
+        <li class="reveal">
           <article id="surgery" class="flex h-full min-w-0 flex-col items-start gap-3 overflow-hidden rounded-2xl border border-accent bg-white shadow-card transition-shadow hover:shadow-lg focus-within:shadow-lg">
             <img src="https://images.unsplash.com/photo-1700308436652-1e29bb59df79?auto=format&fit=crop&w=600&h=400&q=75" srcset="https://images.unsplash.com/photo-1700308436652-1e29bb59df79?auto=format&fit=crop&w=400&h=267&q=75 400w, https://images.unsplash.com/photo-1700308436652-1e29bb59df79?auto=format&fit=crop&w=600&h=400&q=75 600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw" alt="Хірург у масці та шапочці під час операції" width="600" height="400" loading="lazy" decoding="async" class="aspect-[3/2] w-full object-cover">
             <div class="flex w-full flex-1 flex-col items-start gap-3 p-6 pt-3">
               <h3 class="flex items-center gap-2 text-[22px] font-bold leading-tight"><img src="assets/icons/operation.svg" alt="" width="32" height="32" class="h-8 w-8">Хірургія</h3>
-              <p class="text-muted">Попередня оцінка вартості планових операцій.</p>
+              <p class="text-muted">Від стерилізації до ортопедії — 6 видів операцій з цінами.</p>
               <span class="rounded-full bg-accent px-3 py-1 text-xs font-semibold">Планові втручання</span>
-              <a href="#calculator" class="mt-auto inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border-2 border-primary bg-white px-6 py-3 text-sm font-bold text-primary transition-[background-color,box-shadow] duration-200 hover:bg-accent hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary">Розрахувати →</a>
+              <a href="#surgery-prices" class="mt-auto inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border-2 border-primary bg-white px-6 py-3 text-sm font-bold text-primary transition-[background-color,box-shadow] duration-200 hover:bg-accent hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary">Ціни на операції →</a>
             </div>
           </article>
         </li>
-        <li>
+        <li class="reveal">
           <article id="diagnostics" class="flex h-full min-w-0 flex-col items-start gap-3 overflow-hidden rounded-2xl border border-accent bg-white shadow-card transition-shadow hover:shadow-lg focus-within:shadow-lg">
             <img src="https://images.unsplash.com/photo-1733783506192-653df6185a7d?auto=format&fit=crop&w=600&h=400&q=75" srcset="https://images.unsplash.com/photo-1733783506192-653df6185a7d?auto=format&fit=crop&w=400&h=267&q=75 400w, https://images.unsplash.com/photo-1733783506192-653df6185a7d?auto=format&fit=crop&w=600&h=400&q=75 600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw" alt="Лікар оглядає білого пухнастого кота" width="600" height="400" loading="lazy" decoding="async" class="aspect-[3/2] w-full object-cover">
             <div class="flex w-full flex-1 flex-col items-start gap-3 p-6 pt-3">
@@ -264,6 +302,63 @@
           </article>
         </li>
       </ul>
+    </section>
+
+    <!-- ================= ХІРУРГІЯ: ціни + перехід у калькулятор ================= -->
+    <section id="surgery-prices" aria-labelledby="surgery-title" class="surgery">
+      <div class="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-start gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[5fr_7fr] lg:gap-12 lg:py-16 xl:px-0">
+        <div class="reveal">
+          <p class="text-xs font-bold uppercase tracking-widest text-primary">Хірургічне відділення</p>
+          <h2 id="surgery-title" class="my-3 text-[30px] font-bold leading-tight md:text-[36px] lg:text-[42px]">Хірургія: ціни та розрахунок</h2>
+          <p class="text-muted">Планові й термінові операції в стерильній операційній з інгаляційним наркозом і постійним моніторингом. Ціна «від» — для кота до 5 кг; для собак і більшої ваги калькулятор застосує коефіцієнт.</p>
+          <figure class="surgery__photo">
+            <img src="https://images.unsplash.com/photo-1700308436652-1e29bb59df79?auto=format&fit=crop&w=720&h=540&q=70" srcset="https://images.unsplash.com/photo-1700308436652-1e29bb59df79?auto=format&fit=crop&w=480&h=360&q=70 480w, https://images.unsplash.com/photo-1700308436652-1e29bb59df79?auto=format&fit=crop&w=720&h=540&q=70 720w" sizes="(min-width: 1024px) 460px, 100vw" alt="Ветеринарний хірург у масці під час операції" width="720" height="540" loading="lazy" decoding="async">
+            <figcaption><span aria-hidden="true">♥</span> Моніторинг пульсу й дихання під час кожної операції</figcaption>
+          </figure>
+          <ul class="surgery__included">
+            <li>Передопераційний огляд</li>
+            <li>Наркоз і знеболення</li>
+            <li>Стерильні матеріали</li>
+            <li>Повторний огляд через 10 днів</li>
+          </ul>
+        </div>
+        <ul class="price-list" aria-label="Ціни на хірургічні операції">
+          <li class="price-card reveal" style="--d:0">
+            <div><h3>Стерилізація / кастрація</h3><p>Планова операція, виписка в день втручання.</p></div>
+            <p class="price-card__price">від <strong>1 800 ₴</strong></p>
+            <a href="#calculator" data-calc-service="surgery" class="price-card__btn">Розрахувати <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="price-card reveal" style="--d:1">
+            <div><h3>Обробка й ушивання рани</h3><p>Укуси, порізи, травми на прогулянці.</p></div>
+            <p class="price-card__price">від <strong>900 ₴</strong></p>
+            <a href="#calculator" data-calc-service="surgery-wound" class="price-card__btn">Розрахувати <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="price-card reveal" style="--d:2">
+            <div><h3>Операція на очах</h3><p>Заворот повіки, «вишневе око», травми рогівки.</p></div>
+            <p class="price-card__price">від <strong>2 200 ₴</strong></p>
+            <a href="#calculator" data-calc-service="surgery-eye" class="price-card__btn">Розрахувати <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="price-card reveal" style="--d:3">
+            <div><h3>Видалення пухлини</h3><p>Новоутворення шкіри та м'яких тканин, гістологія.</p></div>
+            <p class="price-card__price">від <strong>2 600 ₴</strong></p>
+            <a href="#calculator" data-calc-service="surgery-soft" class="price-card__btn">Розрахувати <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="price-card reveal" style="--d:4">
+            <div><h3>Порожнинна операція</h3><p>Сторонні тіла в шлунку, кишківнику, піометра.</p></div>
+            <p class="price-card__price">від <strong>4 200 ₴</strong></p>
+            <a href="#calculator" data-calc-service="surgery-abdominal" class="price-card__btn">Розрахувати <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="price-card reveal" style="--d:5">
+            <div><h3>Ортопедія</h3><p>Остеосинтез при переломах, операції на суглобах.</p></div>
+            <p class="price-card__price">від <strong>5 500 ₴</strong></p>
+            <a href="#calculator" data-calc-service="surgery-ortho" class="price-card__btn">Розрахувати <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="recovery-card reveal" style="--d:6">
+            <img src="https://images.unsplash.com/photo-1599443015574-be5fe8a05783?auto=format&fit=crop&w=320&h=320&q=70" alt="Собака в захисному комірі після операції" width="160" height="160" loading="lazy" decoding="async">
+            <div><h3>Після операції</h3><p>Стаціонар під наглядом лікаря — <strong>800 ₴/доба</strong>, захисний комір або попона — <strong>250 ₴</strong>. Обидві опції є в калькуляторі.</p></div>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <!-- ================= ПРО НАС + ЛІКАРІ ================= -->
@@ -282,7 +377,7 @@
 
       <h3 id="team-title" class="mt-12 text-[26px] font-bold leading-tight md:text-[30px]">Наші лікарі</h3>
       <ul aria-labelledby="team-title" class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <li>
+        <li class="reveal">
           <article class="h-full overflow-hidden rounded-2xl border border-accent bg-white shadow-card transition-shadow hover:shadow-lg">
             <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&crop=faces&w=500&h=500&q=75" alt="Портрет лікарки Олени Коваль" width="500" height="500" loading="lazy" class="aspect-square w-full object-cover object-top">
             <div class="space-y-1 p-5">
@@ -292,7 +387,7 @@
             </div>
           </article>
         </li>
-        <li>
+        <li class="reveal">
           <article class="h-full overflow-hidden rounded-2xl border border-accent bg-white shadow-card transition-shadow hover:shadow-lg">
             <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&crop=faces&w=500&h=500&q=75" alt="Портрет лікаря Андрія Мельника" width="500" height="500" loading="lazy" class="aspect-square w-full object-cover object-top">
             <div class="space-y-1 p-5">
@@ -302,7 +397,7 @@
             </div>
           </article>
         </li>
-        <li>
+        <li class="reveal">
           <article class="h-full overflow-hidden rounded-2xl border border-accent bg-white shadow-card transition-shadow hover:shadow-lg">
             <img src="https://images.unsplash.com/photo-1781296134652-1f9ad66dd29a?auto=format&fit=crop&crop=faces&w=500&h=500&q=75" alt="Портрет лікарки Марти Савчук" width="500" height="500" loading="lazy" class="aspect-square w-full object-cover object-top">
             <div class="space-y-1 p-5">
@@ -312,7 +407,7 @@
             </div>
           </article>
         </li>
-        <li>
+        <li class="reveal">
           <article class="h-full overflow-hidden rounded-2xl border border-accent bg-white shadow-card transition-shadow hover:shadow-lg">
             <img src="https://images.unsplash.com/photo-1612531385446-f7e6d131e1d0?auto=format&fit=crop&crop=faces&w=500&h=500&q=75" alt="Портрет лікаря Тараса Бондаря" width="500" height="500" loading="lazy" class="aspect-square w-full object-cover object-top">
             <div class="space-y-1 p-5">
@@ -323,6 +418,26 @@
           </article>
         </li>
       </ul>
+    </section>
+
+    <!-- ================= ЯК ПРОХОДИТЬ ВІЗИТ ================= -->
+    <section id="visit" aria-labelledby="visit-title" class="mx-auto w-full max-w-[1200px] px-4 py-12 sm:px-6 lg:py-16 xl:px-0">
+      <div class="visit">
+        <div class="visit__media reveal">
+          <img src="https://images.unsplash.com/photo-1631248055158-edec7a3c072b?auto=format&fit=crop&w=720&h=820&q=70" srcset="https://images.unsplash.com/photo-1631248055158-edec7a3c072b?auto=format&fit=crop&w=480&h=546&q=70 480w, https://images.unsplash.com/photo-1631248055158-edec7a3c072b?auto=format&fit=crop&w=720&h=820&q=70 720w" sizes="(min-width: 1024px) 480px, 100vw" alt="Світлий хол ветеринарної клініки із зоною очікування" width="720" height="820" loading="lazy" decoding="async">
+          <img class="visit__inset" src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=360&h=360&q=70" alt="Лікарка лагідно оглядає кота" width="180" height="180" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-primary reveal">Без стресу й черг</p>
+          <h2 id="visit-title" class="my-3 text-[30px] font-bold leading-tight md:text-[36px] lg:text-[42px] reveal">Як проходить візит</h2>
+          <ol class="steps">
+            <li class="step reveal" style="--d:0"><span class="step__num" aria-hidden="true">1</span><div><h3>Розрахунок і запис</h3><p>Оцініть вартість у калькуляторі та залиште заявку — адміністратор підбере зручний час.</p></div></li>
+            <li class="step reveal" style="--d:1"><span class="step__num" aria-hidden="true">2</span><div><h3>Спокійна зустріч</h3><p>Окремі зони очікування для котів і собак, феромони та ласощі замість стресу.</p></div></li>
+            <li class="step reveal" style="--d:2"><span class="step__num" aria-hidden="true">3</span><div><h3>Огляд і діагностика</h3><p>Лікар пояснює кожен крок, аналізи й УЗД — у тій самій клініці.</p></div></li>
+            <li class="step reveal" style="--d:3"><span class="step__num" aria-hidden="true">4</span><div><h3>Лікування й підтримка</h3><p>Письмові рекомендації, нагадування про щеплення і зв'язок з лікарем 24/7.</p></div></li>
+          </ol>
+        </div>
+      </div>
     </section>
 
     <!-- ================= ЛР №10: ГАЛЕРЕЯ КЛІНІКИ (Fancybox v5) ================= -->
@@ -361,6 +476,48 @@
             </a>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ================= НАШІ ПАЦІЄНТИ: нескінченна стрічка фото (CSS-анімація) ================= -->
+    <!-- Друга копія списку потрібна для безшовного циклу; вона прихована від скрінрідерів (aria-hidden).
+         Анімація зупиняється при наведенні/фокусі, а за prefers-reduced-motion стрічку можна гортати вручну. -->
+    <section id="patients" aria-labelledby="patients-title" class="patients">
+      <div class="mx-auto w-full max-w-[1200px] px-4 sm:px-6 xl:px-0">
+        <p class="text-xs font-bold uppercase tracking-widest text-primary reveal">Наші пацієнти</p>
+        <h2 id="patients-title" class="my-3 text-[30px] font-bold leading-tight md:text-[36px] lg:text-[42px] reveal">Хвостаті друзі, які нам довіряють</h2>
+      </div>
+      <div class="marquee">
+        <div class="marquee__track">
+          <ul class="marquee__list">
+            <li><figure><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=320&h=400&q=65" alt="Бублик і Джек — пацієнт ZooVet" width="160" height="200" loading="lazy" decoding="async"><figcaption>Бублик і Джек</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=320&h=400&q=65" alt="Француз Тайсон — пацієнт ZooVet" width="160" height="200" loading="lazy" decoding="async"><figcaption>Француз Тайсон</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=320&h=400&q=65" alt="Кицька Соня — пацієнт ZooVet" width="160" height="200" loading="lazy" decoding="async"><figcaption>Кицька Соня</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=320&h=400&q=65" alt="Ліза і Рекс — пацієнт ZooVet" width="160" height="200" loading="lazy" decoding="async"><figcaption>Ліза і Рекс</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=320&h=400&q=65" alt="Коргі Бублик — пацієнт ZooVet" width="160" height="200" loading="lazy" decoding="async"><figcaption>Коргі Бублик</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=320&h=400&q=65" alt="Кіт Персик — пацієнт ZooVet" width="160" height="200" loading="lazy" decoding="async"><figcaption>Кіт Персик</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=320&h=400&q=65" alt="Бордер-колі Ната — пацієнт ZooVet" width="160" height="200" loading="lazy" decoding="async"><figcaption>Бордер-колі Ната</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?auto=format&fit=crop&w=320&h=400&q=65" alt="Кіт Рижик — пацієнт ZooVet" width="160" height="200" loading="lazy" decoding="async"><figcaption>Кіт Рижик</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1611003228941-98852ba62227?auto=format&fit=crop&w=320&h=400&q=65" alt="Цуценя Ґудзик — пацієнт ZooVet" width="160" height="200" loading="lazy" decoding="async"><figcaption>Цуценя Ґудзик</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1517331156700-3c241d2b4d83?auto=format&fit=crop&w=320&h=400&q=65" alt="Кошенята Тіма й Міа — пацієнт ZooVet" width="160" height="200" loading="lazy" decoding="async"><figcaption>Кошенята Тіма й Міа</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1625316708582-7c38734be31d?auto=format&fit=crop&w=320&h=400&q=65" alt="Шнауцер Чарлі — пацієнт ZooVet" width="160" height="200" loading="lazy" decoding="async"><figcaption>Шнауцер Чарлі</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1561037404-61cd46aa615b?auto=format&fit=crop&w=320&h=400&q=65" alt="Пес Тофі — пацієнт ZooVet" width="160" height="200" loading="lazy" decoding="async"><figcaption>Пес Тофі</figcaption></figure></li>
+          </ul>
+          <ul class="marquee__list" aria-hidden="true">
+            <li><figure><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=320&h=400&q=65" alt="" width="160" height="200" loading="lazy" decoding="async"><figcaption>Бублик і Джек</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=320&h=400&q=65" alt="" width="160" height="200" loading="lazy" decoding="async"><figcaption>Француз Тайсон</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=320&h=400&q=65" alt="" width="160" height="200" loading="lazy" decoding="async"><figcaption>Кицька Соня</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=320&h=400&q=65" alt="" width="160" height="200" loading="lazy" decoding="async"><figcaption>Ліза і Рекс</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=320&h=400&q=65" alt="" width="160" height="200" loading="lazy" decoding="async"><figcaption>Коргі Бублик</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=320&h=400&q=65" alt="" width="160" height="200" loading="lazy" decoding="async"><figcaption>Кіт Персик</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=320&h=400&q=65" alt="" width="160" height="200" loading="lazy" decoding="async"><figcaption>Бордер-колі Ната</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?auto=format&fit=crop&w=320&h=400&q=65" alt="" width="160" height="200" loading="lazy" decoding="async"><figcaption>Кіт Рижик</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1611003228941-98852ba62227?auto=format&fit=crop&w=320&h=400&q=65" alt="" width="160" height="200" loading="lazy" decoding="async"><figcaption>Цуценя Ґудзик</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1517331156700-3c241d2b4d83?auto=format&fit=crop&w=320&h=400&q=65" alt="" width="160" height="200" loading="lazy" decoding="async"><figcaption>Кошенята Тіма й Міа</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1625316708582-7c38734be31d?auto=format&fit=crop&w=320&h=400&q=65" alt="" width="160" height="200" loading="lazy" decoding="async"><figcaption>Шнауцер Чарлі</figcaption></figure></li>
+            <li><figure><img src="https://images.unsplash.com/photo-1561037404-61cd46aa615b?auto=format&fit=crop&w=320&h=400&q=65" alt="" width="160" height="200" loading="lazy" decoding="async"><figcaption>Пес Тофі</figcaption></figure></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -487,6 +644,38 @@
           </video>
           <figcaption class="px-4 py-2 text-xs">Талісман ZooVet — турбота про ваших улюбленців</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <!-- ================= FAQ: нативний акордеон <details>/<summary> (доступний з клавіатури без JS) ================= -->
+    <section id="faq" aria-labelledby="faq-title" class="mx-auto w-full max-w-[900px] px-4 py-12 sm:px-6 lg:py-16">
+      <p class="text-xs font-bold uppercase tracking-widest text-primary reveal">Часті запитання</p>
+      <h2 id="faq-title" class="my-3 text-[30px] font-bold leading-tight md:text-[36px] lg:text-[42px] reveal">Відповідаємо на ваші питання</h2>
+      <div class="faq">
+        <details class="faq__item reveal" open>
+          <summary>Чи потрібно готувати тварину до операції?</summary>
+          <p>Так: за 8–12 годин до операції не годувайте тварину, воду можна давати до 2 годин. Напередодні лікар проводить огляд і за потреби аналіз крові — його можна одразу додати в калькуляторі.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary>Чи безпечний наркоз для старшої тварини?</summary>
+          <p>Ми використовуємо інгаляційний наркоз, який швидко виводиться з організму, і стежимо за пульсом, тиском та диханням під час усієї операції. Для тварин старших 7 років рекомендуємо аналіз крові та кардіологічний огляд.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary>Скільки триває відновлення після стерилізації?</summary>
+          <p>Зазвичай 10–14 днів. Тварина повертається додому в день операції, а через 10 днів ми проводимо безкоштовний повторний огляд. Захисний комір або попону можна придбати в клініці.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary>Чи точна ціна в калькуляторі?</summary>
+          <p>Калькулятор показує орієнтовну вартість з урахуванням виду, ваги тварини та додаткових послуг. Остаточну ціну лікар називає після огляду — до початку лікування.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary>Чи приймаєте ви вночі та у вихідні?</summary>
+          <p>Так, клініка працює щодня, а для термінових випадків — цілодобово. Телефонуйте: +380 (32) 000-00-00.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary>Чи можна викликати лікаря додому?</summary>
+          <p>Так, для вакцинації, огляду та забору аналізів. Виклик коштує 600 ₴ і додається в калькуляторі окремим рядком.</p>
+        </details>
       </div>
     </section>
 
@@ -645,6 +834,7 @@
           <li><a href="#about" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Про нас і лікарі</a></li>
           <li><a href="#gallery" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Галерея</a></li>
           <li><a href="#reviews" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Відгуки</a></li>
+              <li><a href="#faq" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Питання та відповіді</a></li>
           <li><a href="#media" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Відео</a></li>
           <li><a href="#booking" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Запис на прийом</a></li>
         </ul>
@@ -653,7 +843,7 @@
         <h2 class="mb-2 font-bold">Послуги</h2>
         <ul>
           <li><a href="#vaccination" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Вакцинація</a></li>
-          <li><a href="#surgery" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Хірургія</a></li>
+          <li><a href="#surgery-prices" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Хірургія</a></li>
           <li><a href="#calculator" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-ink transition-colors hover:bg-background hover:text-primary focus-visible:outline-3 focus-visible:outline-primary">Калькулятор</a></li>
         </ul>
       </nav>
@@ -700,5 +890,6 @@
   <script src="assets/js/lazy-media.js" defer></script>
   <script src="assets/js/weather.js" defer></script>
   <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/animations.js" defer></script>
 </body>
 </html>
